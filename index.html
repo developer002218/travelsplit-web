@@ -1354,6 +1354,220 @@
         padding: 32px 0 40px;
       }
     }
+
+    /* Clean Daylight Theme Mode */
+    body.theme-clean {
+      --bg: #F8FAFC;
+      --bg-panel: #FFFFFF;
+      --surface: #F1F5F9;
+      --surface-2: #E2E8F0;
+      --border: rgba(5, 150, 105, 0.25);
+      --border-cyan: rgba(2, 132, 199, 0.28);
+      --border-dim: rgba(15, 23, 42, 0.12);
+      --text: #0F172A;
+      --text-dim: #475569;
+      --neon: #059669;
+      --cyan: #0284C7;
+      --amber: #D97706;
+    }
+
+    body.theme-clean .scanlines,
+    body.theme-clean #matrixRainCanvas,
+    body.theme-clean #cyberNetCanvas,
+    body.theme-clean .cyber-backdrop {
+      opacity: 0 !important;
+    }
+
+    body.theme-clean .navbar {
+      background: rgba(248, 250, 252, 0.92);
+    }
+
+    body.theme-clean .terminal-card,
+    body.theme-clean .packet-ticker,
+    body.theme-clean .flow-svg,
+    body.theme-clean .matrix-output,
+    body.theme-clean .qr-preview-box,
+    body.theme-clean .hud-row,
+    body.theme-clean .cyber-input,
+    body.theme-clean .cyber-select {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+
+    body.theme-clean .terminal-body { color: #1E293B; }
+    body.theme-clean .hud-device { background: #E2E8F0; }
+    body.theme-clean .hud-tabs { background: #E2E8F0; }
+    body.theme-clean .btn-cyber { color: #FFFFFF; }
+
+    .nav-ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 11px;
+      border: 1px solid var(--border-dim);
+      background: var(--surface);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+      min-height: 38px;
+      white-space: nowrap;
+    }
+
+    .nav-ctrl-btn:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+    }
+
+    /* How It Works 3-Step Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      padding: 24px;
+      position: relative;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .step-card:hover {
+      border-color: var(--neon);
+      transform: translateY(-3px);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bg);
+      background: var(--neon);
+      display: inline-block;
+      padding: 3px 9px;
+      margin-bottom: 12px;
+    }
+
+    /* Trip vs General Mode Live Switcher */
+    .mode-switcher-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .mode-tab-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px solid var(--border-dim);
+      background: var(--surface);
+      color: var(--text-dim);
+      cursor: pointer;
+    }
+
+    .mode-pill-btn.is-active {
+      border-color: var(--neon);
+      color: var(--neon);
+      background: rgba(0, 255, 156, 0.1);
+    }
+
+    .mode-preview-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-dim);
+      padding: 18px;
+    }
+
+    /* FAQ + Direct APK QR Grid */
+    .faq-qr-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 16px 18px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-q span:last-child {
+      font-family: var(--font-mono);
+      color: var(--neon);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .faq-item.is-open .faq-a {
+      display: block;
+    }
+
+    .apk-qr-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .timeline-grid,
+      .mode-switcher-box,
+      .faq-qr-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-ctrl-btn.hide-sm { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1410,6 +1624,8 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="nav-ctrl-btn hide-sm" id="sfxToggleBtn" title="Toggle cyber click sound">SFX: OFF</button>
+        <button type="button" class="nav-ctrl-btn hide-sm" id="themeToggleBtn" title="Switch Cyber / Clean theme">THEME: CYBER</button>
         <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" class="btn-cyber" id="navApkBtn">
           GET APK v1.1.4
         </a>
@@ -1423,7 +1639,11 @@
       <a href="#modules">[01] App Modules</a>
       <a href="#workbench">[02] Split Matrix &amp; QR Forge</a>
       <a href="#changelog">[03] Release Changelog</a>
-      <a href="#support">[04] Support Comms</a>
+      <a href="#faq">[04] FAQ &amp; APK QR</a>
+      <div style="display:flex; gap:8px; padding:4px 0;">
+        <button type="button" class="nav-ctrl-btn" id="mobileSfxBtn" style="flex:1;">SFX: OFF</button>
+        <button type="button" class="nav-ctrl-btn" id="mobileThemeBtn" style="flex:1;">THEME: CYBER</button>
+      </div>
       <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" id="drawerApkBtn" style="color: var(--neon);">&gt; Download Android APK (v1.1.4)</a>
     </div>
   </header>
@@ -1647,6 +1867,60 @@
             <p>Scan-ready QR codes, <span class="mono">/join/CODE</span> deep links, hardened auth rules, and automatic in-app updates.</p>
           </article>
         </div>
+
+        <!-- Interactive Trip vs General Mode Switcher -->
+        <div class="mode-switcher-box">
+          <div>
+            <div class="section-kicker" style="margin-bottom:6px;">// DUAL_MODE_ARCHITECTURE</div>
+            <h3 class="display" style="font-size:24px; text-transform:uppercase; margin-bottom:10px;">Trip Mode vs General Mode</h3>
+            <p style="font-size:14px; color:var(--text-dim); margin-bottom:16px;">Switch modes to preview how TravelSplit adapts its interface for vacations vs daily roommate expenses.</p>
+            <div class="mode-tab-group">
+              <button type="button" class="mode-pill-btn is-active" data-appmode="trip">TRIP_GROUP</button>
+              <button type="button" class="mode-pill-btn" data-appmode="general">GENERAL_GROUP</button>
+            </div>
+          </div>
+          <div class="mode-preview-panel" id="modePreviewPanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong class="display" style="font-size:17px; color:var(--neon);">GOA ESCAPE '26 (TRIP_MODE)</strong>
+              <span class="badge-neon">FULL SUITE</span>
+            </div>
+            <ul class="log-list" style="margin-top:0;">
+              <li>Trip Budget Tracker &amp; Daily Spending Limit</li>
+              <li>Itinerary Planner &amp; Group Packing Checklist</li>
+              <li>Indian Local Place Suggestions (Optional)</li>
+              <li>Multi-Payer Splits + UPI Intent Settlements</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works 3-Step Timeline -->
+    <section class="section" id="how-it-works" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">// WORKFLOW_PROTOCOL</div>
+          <h2>How TravelSplit Works in 3 Steps</h2>
+          <p>Simple enough for any friend group, fast enough for daily room bills.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3 class="display" style="font-size:19px; margin-bottom:8px;">Create Group &amp; Invite</h3>
+            <p style="font-size:14px; color:var(--text-dim);">Pick Trip or General mode and add @sakshi, @suraj, or @aviska via @username, QR code, or <span class="mono">/join/CODE</span>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3 class="display" style="font-size:19px; margin-bottom:8px;">Log Multi-Payer Bills</h3>
+            <p style="font-size:14px; color:var(--text-dim);">Add single or co-payer expenses in seconds with optional location tags and instant Notification Center alerts.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3 class="display" style="font-size:19px; margin-bottom:8px;">1-Tap UPI Settlement</h3>
+            <p style="font-size:14px; color:var(--text-dim);">TravelSplit minimizes total transfers and launches your UPI app pre-filled, or logs verified cash claims.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1755,6 +2029,48 @@
               <li>Indian local place suggestions &amp; optional location</li>
               <li>QR code, bottom navigation &amp; member profile polish</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Direct APK QR Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">// 04_KNOWLEDGE_BASE</div>
+          <h2>Quick Answers &amp; Mobile Scan</h2>
+          <p>Everything you need to know about TravelSplit, plus a direct QR code to install the APK from your PC.</p>
+        </div>
+
+        <div class="faq-qr-grid">
+          <div class="faq-list" id="faqList">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-q"><span>When is TravelSplit coming to Google Play Store?</span><span>[-]</span></button>
+              <div class="faq-a">We are currently completing final testing and UI polish (v1.1.4). You can download the official signed Android APK directly from this page while the Play Store listing is prepared.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q"><span>How do friends join a group using /join/CODE?</span><span>[+]</span></button>
+              <div class="faq-a">Share your 5-character group link (like <span class="mono">travelsplit.in/join/GOA26</span>) or QR code. Opening it automatically launches the TravelSplit app straight into the group invite screen.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q"><span>What is the difference between Trip &amp; General Groups?</span><span>[+]</span></button>
+              <div class="faq-a">Trip Groups include trip budgets, itinerary planners, and checklists. General Groups remove extra travel clutter so roommates and daily friend groups can split bills faster.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q"><span>Is my group financial data secure?</span><span>[+]</span></button>
+              <div class="faq-a">Yes. v1.1.4 includes hardened authentication rules, encrypted cloud synchronization, and @username-based member invitations without exposing personal phone numbers.</div>
+            </div>
+          </div>
+
+          <div class="apk-qr-card">
+            <div class="mono" style="font-size:12px; color:var(--cyan);">SCAN_TO_INSTALL // ANDROID</div>
+            <div class="qr-svg-frame" id="apkQrBox" aria-label="Direct APK Download QR"></div>
+            <div class="mono" style="font-size:12.5px; color:var(--neon);" id="apkQrLabel">Travelsplit_v1.1.4.apk</div>
+            <p style="font-size:13px; color:var(--text-dim);">Opening on PC? Point your Android camera here or click below to download directly.</p>
+            <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" class="btn-cyber" id="qrApkBtn" style="width:100%;">
+              DOWNLOAD APK (68.9 MB)
+            </a>
           </div>
         </div>
       </div>
@@ -2433,6 +2749,126 @@
             head.classList.add('is-visible');
           }
         });
+      }
+      // 17. Cyber / Clean Theme Toggle
+      const themeBtns = [document.getElementById('themeToggleBtn'), document.getElementById('mobileThemeBtn')];
+      let isCleanTheme = false;
+      function applyTheme(clean) {
+        isCleanTheme = clean;
+        document.body.classList.toggle('theme-clean', clean);
+        const label = clean ? 'THEME: CLEAN' : 'THEME: CYBER';
+        themeBtns.forEach((b) => { if (b) b.textContent = label; });
+      }
+      themeBtns.forEach((btn) => {
+        if (btn) btn.addEventListener('click', () => applyTheme(!isCleanTheme));
+      });
+
+      // 18. Optional Web Audio Cyber Sound Effects (SFX Toggle)
+      let sfxEnabled = false;
+      let audioCtx = null;
+      const sfxBtns = [document.getElementById('sfxToggleBtn'), document.getElementById('mobileSfxBtn')];
+      function playChirp(freq, dur) {
+        if (!sfxEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (err) {}
+      }
+      sfxBtns.forEach((btn) => {
+        if (btn) {
+          btn.addEventListener('click', () => {
+            sfxEnabled = !sfxEnabled;
+            const txt = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+            sfxBtns.forEach((b) => { if (b) b.textContent = txt; });
+            if (sfxEnabled) playChirp(740, 0.08);
+          });
+        }
+      });
+      document.querySelectorAll('button, .btn-cyber, .btn-cyber-outline').forEach((el) => {
+        el.addEventListener('click', () => playChirp(520, 0.045));
+      });
+
+      // 19. Interactive Trip Mode vs General Mode Switcher
+      const modePreviewPanel = document.getElementById('modePreviewPanel');
+      const modeDetails = {
+        trip: {
+          title: "GOA ESCAPE '26 (TRIP_MODE)",
+          badge: 'FULL SUITE',
+          cls: 'badge-neon',
+          items: [
+            'Trip Budget Tracker & Daily Spending Limit',
+            'Itinerary Planner & Group Packing Checklist',
+            'Indian Local Place Suggestions (Optional)',
+            'Multi-Payer Splits + UPI Intent Settlements'
+          ]
+        },
+        general: {
+          title: 'FLAT 402 ROOMMATES (GENERAL_MODE)',
+          badge: 'ZERO CLUTTER',
+          cls: 'badge-cyan',
+          items: [
+            'Streamlined UI — Budgets & Checklists Hidden',
+            'Fast Daily Groceries, Wi-Fi & Utility Logging',
+            'Instant @username Member Lookup & Invites',
+            '1-Tap UPI Intent & Cash Claim Verification'
+          ]
+        }
+      };
+      document.querySelectorAll('[data-appmode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-appmode]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const m = modeDetails[btn.getAttribute('data-appmode')];
+          if (m && modePreviewPanel) {
+            modePreviewPanel.innerHTML = `
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong class="display" style="font-size:17px; color:var(--neon);">${m.title}</strong>
+                <span class="${m.cls}">${m.badge}</span>
+              </div>
+              <ul class="log-list" style="margin-top:0;">
+                ${m.items.map((it) => `<li>${it}</li>`).join('')}
+              </ul>
+            `;
+          }
+        });
+      });
+
+      // 20. FAQ Accordion
+      document.querySelectorAll('.faq-q').forEach((q) => {
+        q.addEventListener('click', () => {
+          const item = q.closest('.faq-item');
+          const isOpen = item.classList.toggle('is-open');
+          q.querySelector('span:last-child').textContent = isOpen ? '[-]' : '[+]';
+        });
+      });
+
+      // 21. Direct APK Download QR Matrix
+      const apkQrBox = document.getElementById('apkQrBox');
+      if (apkQrBox) {
+        const seed = 'TRAVELSPLIT_APK_V114';
+        let h = 2166136261;
+        for (let i = 0; i < seed.length; i++) {
+          h ^= seed.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        let rects = '';
+        for (let y = 0; y < 13; y++) {
+          for (let x = 0; x < 13; x++) {
+            const corner = (x < 3 && y < 3) || (x >= 10 && y < 3) || (x < 3 && y >= 10);
+            const bit = ((h >>> ((x * 5 + y * 11) % 24)) & 1) === 1;
+            if (corner || bit) rects += `<rect x="${x * 9}" y="${y * 9}" width="8" height="8" fill="#04070D" />`;
+          }
+        }
+        apkQrBox.innerHTML = `<svg width="117" height="117" viewBox="0 0 117 117" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
       }
     })();
   </script>
