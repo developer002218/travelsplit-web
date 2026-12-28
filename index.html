@@ -2102,6 +2102,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script>
     (function () {
       // 1. Fast cyber boot preloader
@@ -2367,24 +2368,19 @@
       const forgeUrl = document.getElementById('forgeUrlPreview');
       const forgeIntent = document.getElementById('forgeIntentCode');
 
-      function renderMatrixQr(seedStr) {
-        const size = 11;
-        let hash = 2166136261;
-        for (let i = 0; i < seedStr.length; i++) {
-          hash ^= seedStr.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
+      function buildRealQrSvg(text, sizePx) {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'M');
+          qr.addData(text);
+          qr.make();
+          const raw = qr.createSvgTag({ cellSize: 4, margin: 2 });
+          return raw.replace('<svg ', `<svg style="width:${sizePx}px;height:${sizePx}px;display:block;" `);
         }
-        let rects = '';
-        for (let y = 0; y < size; y++) {
-          for (let x = 0; x < size; x++) {
-            const isCorner = (x < 3 && y < 3) || (x >= size - 3 && y < 3) || (x < 3 && y >= size - 3);
-            const bit = ((hash >>> ((x * 7 + y * 13) % 24)) & 1) === 1;
-            if (isCorner || bit) {
-              rects += `<rect x="${x * 10}" y="${y * 10}" width="9" height="9" fill="#04070D" />`;
-            }
-          }
-        }
-        qrBox.innerHTML = `<svg width="110" height="110" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+        return '<div class="mono" style="font-size:11px;color:#04070D;padding:24px;">QR READY</div>';
+      }
+
+      function renderMatrixQr(codeStr) {
+        qrBox.innerHTML = buildRealQrSvg(`https://travelsplit.in/join/${codeStr}`, 132);
       }
 
       if (forgeInput) {
@@ -2427,10 +2423,14 @@
           if (heroTxt) heroTxt.textContent = `DOWNLOAD APK (v${v})`;
           if (logTitle) logTitle.textContent = `RELEASE v${v}`;
           if (d.apkUrl) {
-            ['navApkBtn', 'drawerApkBtn', 'heroApkBtn'].forEach((id) => {
+            ['navApkBtn', 'drawerApkBtn', 'heroApkBtn', 'qrApkBtn'].forEach((id) => {
               const el = document.getElementById(id);
               if (el) el.href = d.apkUrl;
             });
+            const qrLabel = document.getElementById('apkQrLabel');
+            const apkBox = document.getElementById('apkQrBox');
+            if (qrLabel) qrLabel.textContent = `Travelsplit_v${v}.apk`;
+            if (apkBox) apkBox.innerHTML = buildRealQrSvg(d.apkUrl, 148);
           }
         })
         .catch(() => {});
@@ -2851,24 +2851,12 @@
         });
       });
 
-      // 21. Direct APK Download QR Matrix
+      // 21. Direct APK Download QR (Real Scannable ISO QR)
       const apkQrBox = document.getElementById('apkQrBox');
+      const qrApkBtn = document.getElementById('qrApkBtn');
+      const defaultApkUrl = 'https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk';
       if (apkQrBox) {
-        const seed = 'TRAVELSPLIT_APK_V114';
-        let h = 2166136261;
-        for (let i = 0; i < seed.length; i++) {
-          h ^= seed.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
-        let rects = '';
-        for (let y = 0; y < 13; y++) {
-          for (let x = 0; x < 13; x++) {
-            const corner = (x < 3 && y < 3) || (x >= 10 && y < 3) || (x < 3 && y >= 10);
-            const bit = ((h >>> ((x * 5 + y * 11) % 24)) & 1) === 1;
-            if (corner || bit) rects += `<rect x="${x * 9}" y="${y * 9}" width="8" height="8" fill="#04070D" />`;
-          }
-        }
-        apkQrBox.innerHTML = `<svg width="117" height="117" viewBox="0 0 117 117" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+        apkQrBox.innerHTML = buildRealQrSvg(qrApkBtn ? qrApkBtn.href : defaultApkUrl, 148);
       }
     })();
   </script>
