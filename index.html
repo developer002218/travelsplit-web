@@ -767,13 +767,53 @@
       border: 1px solid var(--border-dim);
       padding: 22px;
       position: relative;
+      overflow: hidden;
       transition: border-color 0.2s ease, transform 0.2s ease;
       clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+
+    .module-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(0, 255, 156, 0.08), transparent);
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .module-card:hover::after {
+      animation: hudScan 0.85s ease forwards;
     }
 
     .module-card:hover {
       border-color: var(--neon);
       transform: translateY(-2px);
+    }
+
+    .packet-ticker {
+      background: #03060C;
+      border-bottom: 1px solid var(--border-dim);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 7px 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .packet-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerScroll 28s linear infinite;
+    }
+
+    .packet-ticker:hover .packet-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
 
     .module-top {
@@ -1065,6 +1105,17 @@
     </div>
   </header>
 
+  <!-- Live Expense Packet Stream -->
+  <div class="packet-ticker" aria-hidden="true">
+    <div class="packet-track">
+      <span style="color:var(--neon);">[TX_0x9F]</span> @rahul logged "Baga Shack ₹3,600" (4-way split) &nbsp;&bull;&nbsp;
+      <span style="color:var(--cyan);">[UPI_OK]</span> @ananya settled ₹900 via UPI Intent &nbsp;&bull;&nbsp;
+      <span style="color:var(--neon);">[JOIN]</span> @kabir connected via /join/GOA26 &nbsp;&bull;&nbsp;
+      <span style="color:var(--amber);">[NOTIFY]</span> Notification Center read-status synced &nbsp;&bull;&nbsp;
+      <span style="color:var(--cyan);">[MODE]</span> Flat 402 switched to GENERAL_GROUP
+    </div>
+  </div>
+
   <main>
     <!-- Hero + Interactive Cyber Terminal + 4-Tab Phone HUD -->
     <section class="hero">
@@ -1318,6 +1369,15 @@
                 <div class="mono" style="font-size:13px; color:var(--neon);" id="forgeUrlPreview">https://travelsplit.in/join/GOA26</div>
                 <div class="mono" style="font-size:11px; color:var(--text-dim); margin-top:4px;">intent://travelsplit.app/join/<span id="forgeIntentCode">GOA26</span></div>
               </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border-dim); padding-top:14px;">
+              <div class="mono" style="font-size:12px; color:var(--cyan); margin-bottom:8px;">USER_SCANNER // @USERNAME LOOKUP</div>
+              <form id="userScanForm" style="display:flex; gap:8px;">
+                <input type="text" id="userScanInput" class="cyber-input" placeholder="@rahul or @yourhandle" style="flex:1;" aria-label="Username lookup" />
+                <button type="submit" class="btn-cyber-outline">SCAN</button>
+              </form>
+              <div class="mono" id="userScanResult" style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ready: enter any @username to test lookup.</div>
             </div>
           </div>
         </div>
@@ -1774,6 +1834,23 @@
           } else if (!document.hidden && !rafId) {
             drawNet();
           }
+        });
+      }
+      // 10. @username scanner simulation
+      const userScanForm = document.getElementById('userScanForm');
+      const userScanInput = document.getElementById('userScanInput');
+      const userScanResult = document.getElementById('userScanResult');
+      if (userScanForm && userScanInput && userScanResult) {
+        userScanForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let handle = userScanInput.value.trim().replace(/^@+/, '').toLowerCase();
+          if (!handle) handle = 'rahul';
+          userScanResult.style.color = 'var(--cyan)';
+          userScanResult.textContent = `Scanning @${handle}...`;
+          setTimeout(() => {
+            userScanResult.style.color = 'var(--neon)';
+            userScanResult.textContent = `[VERIFIED] @${handle} // Ready for Trip & General Group invites + UPI settlement.`;
+          }, 260);
         });
       }
     })();
