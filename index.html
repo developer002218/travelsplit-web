@@ -318,24 +318,29 @@
       top: 0;
       left: 0;
       height: 2.5px;
-      width: 0%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
       z-index: 9998;
       background: linear-gradient(90deg, var(--neon), var(--cyan));
-      box-shadow: 0 0 12px var(--neon);
       pointer-events: none;
     }
 
     #cursorGlow {
       position: fixed;
-      width: 320px;
-      height: 320px;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
       pointer-events: none;
       z-index: -1;
-      background: radial-gradient(circle, rgba(0, 255, 156, 0.085), transparent 65%);
-      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(0, 255, 156, 0.08), transparent 65%);
+      transform: translate3d(-999px, -999px, 0);
+      will-change: transform;
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
 
     .hud-device-wrap {
@@ -350,15 +355,16 @@
       left: 50%;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      border: 1px solid rgba(0, 255, 156, 0.18);
+      border: 1px solid rgba(0, 255, 156, 0.16);
       pointer-events: none;
       z-index: -1;
-      animation: radarPulse 3.2s ease-out infinite;
+      will-change: transform, opacity;
+      animation: radarPulse 3.4s ease-out infinite;
     }
 
     @keyframes radarPulse {
-      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.7; }
-      100% { transform: translate(-50%, -50%) scale(1.38); opacity: 0; }
+      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.65; }
+      100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
     }
 
     .section-head {
@@ -374,7 +380,7 @@
       height: 2px;
       width: 0;
       background: linear-gradient(90deg, var(--neon), var(--cyan));
-      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .section-head.is-visible::after {
@@ -383,46 +389,53 @@
 
     .cyber-ripple {
       position: fixed;
+      top: 0;
+      left: 0;
       width: 12px;
       height: 12px;
+      margin-left: -6px;
+      margin-top: -6px;
       border-radius: 50%;
       border: 1.5px solid var(--neon);
-      box-shadow: 0 0 10px rgba(0, 255, 156, 0.45);
       pointer-events: none;
       z-index: 9997;
-      transform: translate(-50%, -50%) scale(1);
-      animation: rippleWave 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+      animation: rippleWave 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .cyber-ripple.cyan {
       width: 8px;
       height: 8px;
+      margin-left: -4px;
+      margin-top: -4px;
       border-color: var(--cyan);
-      box-shadow: 0 0 8px rgba(0, 229, 255, 0.45);
-      animation-duration: 0.42s;
+      animation-duration: 0.36s;
     }
 
     .cyber-spark {
       position: fixed;
+      top: 0;
+      left: 0;
       width: 4px;
       height: 4px;
+      margin-left: -2px;
+      margin-top: -2px;
       border-radius: 1px;
       background: var(--neon);
       pointer-events: none;
       z-index: 9997;
-      transform: translate(-50%, -50%);
-      animation: sparkBurst 0.46s ease-out forwards;
+      will-change: transform, opacity;
+      animation: sparkBurst 0.4s ease-out forwards;
     }
 
     @keyframes rippleWave {
-      to { transform: translate(-50%, -50%) scale(5.2); opacity: 0; }
+      from { transform: translate3d(var(--x), var(--y), 0) scale(1); opacity: 0.95; }
+      to { transform: translate3d(var(--x), var(--y), 0) scale(4.8); opacity: 0; }
     }
 
     @keyframes sparkBurst {
-      to {
-        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
-        opacity: 0;
-      }
+      from { transform: translate3d(var(--x), var(--y), 0) scale(1); opacity: 1; }
+      to { transform: translate3d(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy)), 0) scale(0.2); opacity: 0; }
     }
 
     .hud-orbit {
@@ -535,12 +548,7 @@
     }
 
     .hud-device, .terminal-card {
-      animation: borderGlow 4s ease-in-out infinite;
-    }
-
-    @keyframes borderGlow {
-      0%, 100% { box-shadow: 0 0 28px rgba(0, 255, 156, 0.08); }
-      50% { box-shadow: 0 0 42px rgba(0, 229, 255, 0.18); }
+      box-shadow: 0 0 28px rgba(0, 255, 156, 0.1);
     }
 
     @media (max-width: 680px) {
@@ -1333,26 +1341,44 @@
     }
 
     @media (max-width: 680px) {
-      .nav-links,
-      .nav-actions .btn-cyber {
-        display: none;
-      }
+      .container { padding: 0 14px; }
+      .navbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(4, 7, 13, 0.97); }
+      .nav-inner { height: 58px; gap: 10px; }
+      .brand-title { font-size: 17px; }
+      .brand-hex { width: 32px; height: 32px; }
+
+      .telemetry-bar { padding: 6px 12px; gap: 10px; font-size: 10.5px; }
+      .telemetry-bar .telemetry-item:nth-child(n+3) { display: none; }
+
+      .nav-links { display: none; }
+      .nav-actions .btn-cyber { padding: 8px 12px; font-size: 11px; min-height: 36px; }
 
       .mobile-toggle {
         display: inline-flex;
+        width: 38px;
+        height: 38px;
       }
 
-      .modules-grid {
-        grid-template-columns: 1fr;
-      }
+      .scanlines, #cyberNetCanvas, .hud-radar-ring { display: none; }
 
-      .sim-form {
-        grid-template-columns: 1fr;
-      }
+      .hero { padding: 24px 0 32px; }
+      .hero-grid { gap: 28px; }
+      .hero h1 { font-size: 29px; line-height: 1.12; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn-cyber,
+      .hero-actions .btn-cyber-outline { width: 100%; }
 
-      .hero {
-        padding: 32px 0 40px;
+      .hud-device { max-width: 100%; padding: 8px; }
+      .hud-screen { min-height: 415px; }
+      .hud-body { padding: 12px; }
+
+      .section { padding: 40px 0; }
+      .modules-grid, .sim-form { grid-template-columns: 1fr; }
+      .module-card, .tool-panel, .log-box, .mode-switcher-box, .step-card, .apk-qr-card, .support-bar {
+        padding: 18px 16px;
       }
+      .terminal-body { max-height: 155px; font-size: 11.5px; }
+      footer { flex-direction: column; text-align: center; align-items: center; }
     }
 
     /* Clean Daylight Theme Mode */
@@ -2453,25 +2479,27 @@
         revealEls.forEach((el) => obs.observe(el));
       }
 
-      // 9. Lightweight animated cyber-route node canvas
+      // 9. Lightweight animated cyber-route node canvas (desktop 30fps)
       const canvas = document.getElementById('cyberNetCanvas');
-      if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (canvas && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const ctx = canvas.getContext('2d');
-        let w = 0, h = 0, nodes = [], rafId = null;
+        let w = 0, h = 0, nodes = [], rafId = null, lastNet = 0;
 
         function initNet() {
           w = canvas.width = window.innerWidth;
           h = canvas.height = window.innerHeight;
-          const count = w < 680 ? 18 : 34;
-          nodes = Array.from({ length: count }, () => ({
+          nodes = Array.from({ length: 22 }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55
           }));
         }
 
-        function drawNet() {
+        function drawNet(ts) {
+          rafId = requestAnimationFrame(drawNet);
+          if (ts - lastNet < 33) return;
+          lastNet = ts;
           ctx.clearRect(0, 0, w, h);
           for (let i = 0; i < nodes.length; i++) {
             const a = nodes[i];
@@ -2488,9 +2516,9 @@
               const dx = a.x - b.x;
               const dy = a.y - b.y;
               const dist = dx * dx + dy * dy;
-              if (dist < 19000) {
-                const alpha = 1 - dist / 19000;
-                ctx.strokeStyle = `rgba(0, 229, 255, ${(alpha * 0.22).toFixed(3)})`;
+              if (dist < 17000) {
+                const alpha = 1 - dist / 17000;
+                ctx.strokeStyle = `rgba(0, 229, 255, ${(alpha * 0.22).toFixed(2)})`;
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.moveTo(a.x, a.y);
@@ -2499,18 +2527,17 @@
               }
             }
           }
-          rafId = requestAnimationFrame(drawNet);
         }
 
         initNet();
-        drawNet();
+        rafId = requestAnimationFrame(drawNet);
         window.addEventListener('resize', initNet, { passive: true });
         document.addEventListener('visibilitychange', () => {
           if (document.hidden && rafId) {
             cancelAnimationFrame(rafId);
             rafId = null;
           } else if (!document.hidden && !rafId) {
-            drawNet();
+            rafId = requestAnimationFrame(drawNet);
           }
         });
       }
@@ -2630,32 +2657,31 @@
         });
       }
 
-      // 14. Lightweight Matrix Digital Rain Background
+      // 14. Lightweight Matrix Digital Rain Background (20fps)
       const mCanvas = document.getElementById('matrixRainCanvas');
       if (mCanvas && !reducedMotion) {
         const mCtx = mCanvas.getContext('2d');
         const glyphs = '01₹@#TSX9A7F';
-        let cols = 0, drops = [], mw = 0, mh = 0, lastFrame = 0, mRaf = null;
+        let cols = 0, drops = [], mw = 0, mh = 0, lastFrame = 0, mRaf = null, step = 26;
 
         function initRain() {
           mw = mCanvas.width = window.innerWidth;
           mh = mCanvas.height = window.innerHeight;
-          const step = mw < 680 ? 24 : 20;
+          step = mw < 680 ? 30 : 24;
           cols = Math.floor(mw / step);
-          drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -25));
+          drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -20));
         }
 
         function drawRain(ts) {
           mRaf = requestAnimationFrame(drawRain);
-          if (ts - lastFrame < 55) return;
+          if (ts - lastFrame < 50) return;
           lastFrame = ts;
-          mCtx.fillStyle = 'rgba(4, 7, 13, 0.18)';
+          mCtx.fillStyle = 'rgba(4, 7, 13, 0.22)';
           mCtx.fillRect(0, 0, mw, mh);
           mCtx.font = '13px JetBrains Mono, monospace';
-          const step = mw < 680 ? 24 : 20;
           for (let i = 0; i < drops.length; i++) {
             const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-            mCtx.fillStyle = i % 4 === 0 ? 'rgba(0, 229, 255, 0.75)' : 'rgba(0, 255, 156, 0.75)';
+            mCtx.fillStyle = i % 4 === 0 ? 'rgba(0, 229, 255, 0.7)' : 'rgba(0, 255, 156, 0.7)';
             mCtx.fillText(ch, i * step, drops[i] * 18);
             if (drops[i] * 18 > mh && Math.random() > 0.965) drops[i] = 0;
             drops[i]++;
@@ -2674,25 +2700,41 @@
           }
         });
       }
-      // 15. Scroll Progress Laser Bar
+
+      // 15. GPU Scroll Progress Laser Bar
       const scrollBar = document.getElementById('scrollProgressBar');
       if (scrollBar) {
+        let scrollTicking = false;
         const updateScroll = () => {
+          scrollTicking = false;
           const max = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-          scrollBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+          const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          scrollBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
         };
-        window.addEventListener('scroll', updateScroll, { passive: true });
+        window.addEventListener('scroll', () => {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScroll);
+          }
+        }, { passive: true });
         updateScroll();
       }
 
-      // 16. Neon Cursor Spotlight + Click Shockwave Ripple
+      // 16. GPU Neon Cursor Spotlight + Click Shockwave Burst
       const cursorGlow = document.getElementById('cursorGlow');
       if (cursorGlow && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        let glowTick = false, gx = -999, gy = -999;
         window.addEventListener('mousemove', (e) => {
-          cursorGlow.style.opacity = '1';
-          cursorGlow.style.left = `${e.clientX}px`;
-          cursorGlow.style.top = `${e.clientY}px`;
+          gx = e.clientX - 140;
+          gy = e.clientY - 140;
+          if (!glowTick) {
+            glowTick = true;
+            requestAnimationFrame(() => {
+              glowTick = false;
+              cursorGlow.style.opacity = '1';
+              cursorGlow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+            });
+          }
         }, { passive: true });
         document.addEventListener('mouseleave', () => { cursorGlow.style.opacity = '0'; });
       }
@@ -2705,33 +2747,32 @@
 
           const r1 = document.createElement('span');
           r1.className = 'cyber-ripple';
-          r1.style.left = `${x}px`;
-          r1.style.top = `${y}px`;
+          r1.style.setProperty('--x', `${x}px`);
+          r1.style.setProperty('--y', `${y}px`);
           document.body.appendChild(r1);
 
           const r2 = document.createElement('span');
           r2.className = 'cyber-ripple cyan';
-          r2.style.left = `${x}px`;
-          r2.style.top = `${y}px`;
+          r2.style.setProperty('--x', `${x}px`);
+          r2.style.setProperty('--y', `${y}px`);
           document.body.appendChild(r2);
 
-          const dirs = [[-22, -22], [22, -22], [-22, 22], [22, 22]];
-          dirs.forEach(([dx, dy], idx) => {
+          [[-18, -18], [18, 18]].forEach(([dx, dy], idx) => {
             const sp = document.createElement('span');
             sp.className = 'cyber-spark';
-            sp.style.left = `${x}px`;
-            sp.style.top = `${y}px`;
-            sp.style.background = idx % 2 === 0 ? 'var(--neon)' : 'var(--cyan)';
+            sp.style.setProperty('--x', `${x}px`);
+            sp.style.setProperty('--y', `${y}px`);
+            sp.style.background = idx === 0 ? 'var(--neon)' : 'var(--cyan)';
             sp.style.setProperty('--dx', `${dx}px`);
             sp.style.setProperty('--dy', `${dy}px`);
             document.body.appendChild(sp);
-            setTimeout(() => sp.remove(), 480);
+            setTimeout(() => sp.remove(), 420);
           });
 
           setTimeout(() => {
             r1.remove();
             r2.remove();
-          }, 540);
+          }, 470);
         }, { passive: true });
 
         document.querySelectorAll('.section-head').forEach((head) => {
