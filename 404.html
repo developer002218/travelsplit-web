@@ -1,220 +1,306 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TravelSplit - Trip & Expense Group Invitation</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --accent-purple: #6366f1;
-            --accent-purple-hover: #4f46e5;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-            --cyan-glow: #38bdf8;
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            text-align: center;
-            padding: 20px;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            width: 100%;
-            max-width: 440px;
-            background: var(--card-bg);
-            padding: 32px 24px;
-            border-radius: 24px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
-            border: 1px solid var(--border-color);
-            box-sizing: border-box;
-        }
-        .logo-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(99, 102, 241, 0.15);
-            color: var(--cyan-glow);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-        }
-        h1 {
-            font-size: 24px;
-            margin: 0 0 8px 0;
-            color: var(--text-main);
-            font-weight: 700;
-        }
-        p {
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.5;
-            margin: 0 0 20px 0;
-        }
-        .code-box {
-            background: var(--bg-color);
-            color: var(--cyan-glow);
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: 4px;
-            padding: 14px;
-            margin: 0 auto 20px auto;
-            border-radius: 14px;
-            border: 1px dashed #475569;
-            display: inline-block;
-            width: 80%;
-        }
-        .update-box {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px 16px;
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        .update-box h3 {
-            font-size: 13px;
-            color: var(--cyan-glow);
-            margin: 0 0 6px 0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .update-box ul {
-            margin: 0;
-            padding-left: 18px;
-            font-size: 12px;
-            color: var(--text-muted);
-            line-height: 1.4;
-        }
-        .update-box li {
-            margin-bottom: 3px;
-        }
-        .btn-primary {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-            color: white;
-            padding: 14px 20px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 15px;
-            box-sizing: border-box;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
-            transition: transform 0.2s, opacity 0.2s;
-            margin-bottom: 12px;
-        }
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
-        .btn-secondary {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-main);
-            padding: 12px 20px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 14px;
-            box-sizing: border-box;
-            border: 1px solid var(--border-color);
-            transition: background 0.2s;
-        }
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-        .footer-note {
-            margin-top: 16px;
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelSplit — Group Invitation</title>
+  <meta name="theme-color" content="#0B111E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310B981'/%3E%3Cpath d='M18 33L46 18L36 46L30 35L18 33Z' fill='%230B111E'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B111E;
+      --bg-elevated: #11192B;
+      --surface: #162033;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --sky: #0EA5E9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-image:
+        radial-gradient(480px circle at 20% 10%, rgba(16, 185, 129, 0.1), transparent 60%),
+        radial-gradient(420px circle at 85% 90%, rgba(14, 165, 233, 0.08), transparent 60%);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 48px -12px rgba(2, 6, 23, 0.65);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .code-wrap {
+      background: var(--bg);
+      border: 1px dashed rgba(16, 185, 129, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-value {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--emerald);
+      padding-left: 6px;
+    }
+
+    .copy-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: #1C2840;
+    }
+
+    .highlights {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .highlights h2 {
+      font-size: 12px;
+      color: var(--sky);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .highlights ul {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .highlights li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--emerald);
+      color: var(--bg);
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+      transition: background 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: #34D399;
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #1C2840;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      color: var(--text);
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="logo-badge">
-            ⚡ TravelSplit Invitation
-        </div>
-        
-        <h1 id="titleText">You're Invited to a Group!</h1>
-        <p id="descText">Join this expense-sharing group to collaborate and split bills effortlessly.</p>
-        
-        <div class="code-box" id="tripCodeDisplay">-----</div>
+  <main class="card">
+    <div class="brand-pill">TravelSplit Group Invitation</div>
 
-        <!-- What's New in v1.1.4 Highlights -->
-        <div class="update-box">
-            <h3>What's New in v1.1.4</h3>
-            <ul>
-                <li>New Notification Center & improved chat alerts.</li>
-                <li>Enhanced @username system and group invitations.</li>
-                <li>Dual-mode support: Trip & General Expense Groups.</li>
-            </ul>
-        </div>
-        
-        <!-- Primary Download Button with v1.1.4 Link -->
-        <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" id="downloadBtn" class="btn-primary">
-            📥 Download Android APK (v1.1.4)
-        </a>
+    <h1 id="titleText">You're Invited to a Group!</h1>
+    <p class="desc" id="descText">Join this expense-sharing group to collaborate, track shared bills, and settle up easily.</p>
 
-        <!-- Secondary Action: Try opening app if installed -->
-        <a href="#" id="openAppBtn" class="btn-secondary" style="display:none;">
-            Open in TravelSplit App
-        </a>
-        
-        <div class="footer-note">
-            Native Android • Real-time Sync • Secure
-        </div>
+    <div class="code-wrap">
+      <div class="code-value" id="tripCodeDisplay">-----</div>
+      <button type="button" class="copy-btn" id="copyCodeBtn">Copy Code</button>
     </div>
 
-    <script>
-        let pathname = window.location.pathname;
-        let match = pathname.match(/\/join\/([A-Za-z0-9]{5})/);
-        
-        if (!match) {
-            const urlParams = new URLSearchParams(window.location.search);
-            const queryCode = urlParams.get('code');
-            if (queryCode && queryCode.length === 5) {
-                match = [null, queryCode];
-            }
-        }
+    <div class="highlights">
+      <h2 id="highlightsHeading">What's New in v1.1.4</h2>
+      <ul>
+        <li>New Notification Center &amp; chat alerts</li>
+        <li>Enhanced @username lookup &amp; invitations</li>
+        <li>Dual-mode Trip &amp; General Expense Groups</li>
+      </ul>
+    </div>
 
-        if (match) {
-            const tripCode = match[1];
-            document.getElementById('tripCodeDisplay').innerText = tripCode;
-            
-            const customIntentUri = `intent://travelsplit.app/join/${tripCode}#Intent;scheme=https;package=com.aistudio.travelsplit.app;end;`;
-            
-            const openAppBtn = document.getElementById('openAppBtn');
-            openAppBtn.href = customIntentUri;
-            openAppBtn.style.display = "flex";
+    <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" id="downloadBtn" class="btn-primary">
+      Download Android APK (v1.1.4)
+    </a>
 
-            setTimeout(function() {
-                window.location.replace(customIntentUri);
-            }, 500);
-            
-        } else {
-            document.getElementById('tripCodeDisplay').innerText = "ERROR";
-            document.getElementById('titleText').innerText = "Invalid Invitation Link";
-            document.getElementById('descText').innerText = "The group code provided in the link is invalid or incomplete.";
-            document.getElementById('openAppBtn').style.display = "none";
+    <a href="#" id="openAppBtn" class="btn-secondary" style="display:none;">
+      Open in TravelSplit App
+    </a>
+
+    <a href="/" class="home-link">&larr; Back to travelsplit.in</a>
+  </main>
+
+  <script>
+    (function () {
+      const pathname = window.location.pathname;
+      let match = pathname.match(/\/join\/([A-Za-z0-9]{5})/);
+
+      if (!match) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryCode = urlParams.get('code');
+        if (queryCode && /^[A-Za-z0-9]{5}$/.test(queryCode)) {
+          match = [null, queryCode];
         }
-    </script>
+      }
+
+      const codeDisplay = document.getElementById('tripCodeDisplay');
+      const copyBtn = document.getElementById('copyCodeBtn');
+      const openAppBtn = document.getElementById('openAppBtn');
+
+      if (match) {
+        const tripCode = match[1].toUpperCase();
+        codeDisplay.textContent = tripCode;
+
+        const customIntentUri = `intent://travelsplit.app/join/${tripCode}#Intent;scheme=https;package=com.aistudio.travelsplit.app;end;`;
+        openAppBtn.href = customIntentUri;
+        openAppBtn.style.display = 'flex';
+
+        setTimeout(function () {
+          window.location.replace(customIntentUri);
+        }, 500);
+      } else {
+        codeDisplay.textContent = 'INVALID';
+        codeDisplay.style.color = '#F87171';
+        copyBtn.style.display = 'none';
+        document.getElementById('titleText').textContent = 'Invalid Invitation Link';
+        document.getElementById('descText').textContent = 'The 5-character group code in this link is invalid or incomplete.';
+        openAppBtn.style.display = 'none';
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const text = codeDisplay.textContent.trim();
+          if (navigator.clipboard && text && text !== '-----' && text !== 'INVALID') {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = 'Copied!';
+              setTimeout(() => { copyBtn.textContent = 'Copy Code'; }, 1500);
+            });
+          }
+        });
+      }
+
+      fetch('/version.json', { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data || !data.versionName) return;
+          const dl = document.getElementById('downloadBtn');
+          const hd = document.getElementById('highlightsHeading');
+          if (dl && data.apkUrl) {
+            dl.href = data.apkUrl;
+            dl.textContent = `Download Android APK (v${data.versionName})`;
+          }
+          if (hd) {
+            hd.textContent = `What's New in v${data.versionName}`;
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
 </body>
 </html>
