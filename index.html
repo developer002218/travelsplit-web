@@ -383,18 +383,46 @@
 
     .cyber-ripple {
       position: fixed;
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       border: 1.5px solid var(--neon);
+      box-shadow: 0 0 10px rgba(0, 255, 156, 0.45);
       pointer-events: none;
       z-index: 9997;
       transform: translate(-50%, -50%) scale(1);
-      animation: rippleWave 0.55s ease-out forwards;
+      animation: rippleWave 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .cyber-ripple.cyan {
+      width: 8px;
+      height: 8px;
+      border-color: var(--cyan);
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.45);
+      animation-duration: 0.42s;
+    }
+
+    .cyber-spark {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      border-radius: 1px;
+      background: var(--neon);
+      pointer-events: none;
+      z-index: 9997;
+      transform: translate(-50%, -50%);
+      animation: sparkBurst 0.46s ease-out forwards;
     }
 
     @keyframes rippleWave {
-      to { transform: translate(-50%, -50%) scale(5.5); opacity: 0; }
+      to { transform: translate(-50%, -50%) scale(5.2); opacity: 0; }
+    }
+
+    @keyframes sparkBurst {
+      to {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+        opacity: 0;
+      }
     }
 
     .hud-orbit {
@@ -2354,16 +2382,41 @@
       }
 
       if (!reducedMotion) {
-        document.querySelectorAll('.btn-cyber, .btn-cyber-outline').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            const r = document.createElement('span');
-            r.className = 'cyber-ripple';
-            r.style.left = `${e.clientX}px`;
-            r.style.top = `${e.clientY}px`;
-            document.body.appendChild(r);
-            setTimeout(() => r.remove(), 580);
+        document.addEventListener('pointerdown', (e) => {
+          const x = e.clientX;
+          const y = e.clientY;
+          if (!x && !y) return;
+
+          const r1 = document.createElement('span');
+          r1.className = 'cyber-ripple';
+          r1.style.left = `${x}px`;
+          r1.style.top = `${y}px`;
+          document.body.appendChild(r1);
+
+          const r2 = document.createElement('span');
+          r2.className = 'cyber-ripple cyan';
+          r2.style.left = `${x}px`;
+          r2.style.top = `${y}px`;
+          document.body.appendChild(r2);
+
+          const dirs = [[-22, -22], [22, -22], [-22, 22], [22, 22]];
+          dirs.forEach(([dx, dy], idx) => {
+            const sp = document.createElement('span');
+            sp.className = 'cyber-spark';
+            sp.style.left = `${x}px`;
+            sp.style.top = `${y}px`;
+            sp.style.background = idx % 2 === 0 ? 'var(--neon)' : 'var(--cyan)';
+            sp.style.setProperty('--dx', `${dx}px`);
+            sp.style.setProperty('--dy', `${dy}px`);
+            document.body.appendChild(sp);
+            setTimeout(() => sp.remove(), 480);
           });
-        });
+
+          setTimeout(() => {
+            r1.remove();
+            r2.remove();
+          }, 540);
+        }, { passive: true });
 
         document.querySelectorAll('.section-head').forEach((head) => {
           if ('IntersectionObserver' in window) {
