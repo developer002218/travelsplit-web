@@ -225,7 +225,7 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      opacity: 0.42;
+      opacity: 0.58;
     }
 
     #matrixRainCanvas {
@@ -233,7 +233,7 @@
       inset: 0;
       z-index: -2;
       pointer-events: none;
-      opacity: 0.16;
+      opacity: 0.26;
     }
 
     .glitch-text {
@@ -395,6 +395,128 @@
 
     @keyframes rippleWave {
       to { transform: translate(-50%, -50%) scale(5.5); opacity: 0; }
+    }
+
+    .hud-orbit {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 229, 255, 0.22);
+      pointer-events: none;
+      z-index: -1;
+      animation: orbitSpin 18s linear infinite;
+    }
+
+    .hud-orbit.inner {
+      width: 300px;
+      height: 300px;
+      border-color: rgba(0, 255, 156, 0.22);
+      animation: orbitSpinRev 12s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes orbitSpinRev {
+      to { transform: translate(-50%, -50%) rotate(-360deg); }
+    }
+
+    .float-chip {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      background: rgba(8, 14, 26, 0.92);
+      border: 1px solid var(--neon);
+      color: var(--neon);
+      box-shadow: 0 0 18px rgba(0, 255, 156, 0.2);
+      pointer-events: none;
+      z-index: 5;
+      animation: floatBob 3.4s ease-in-out infinite;
+    }
+
+    .float-chip.top-left {
+      top: 24px;
+      left: -14px;
+    }
+
+    .float-chip.bot-right {
+      bottom: 64px;
+      right: -12px;
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.2);
+      animation-delay: 1.4s;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .sync-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      margin-right: 4px;
+    }
+
+    .sync-eq i {
+      width: 2.5px;
+      background: var(--neon);
+      display: block;
+      animation: eqBar 0.9s ease-in-out infinite;
+    }
+
+    .sync-eq i:nth-child(2) { animation-delay: 0.15s; }
+    .sync-eq i:nth-child(3) { animation-delay: 0.3s; }
+    .sync-eq i:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes eqBar {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    .btn-cyber {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-cyber::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: rotate(25deg);
+      animation: btnShimmer 3.2s ease-in-out infinite;
+    }
+
+    @keyframes btnShimmer {
+      0%, 60% { left: -60%; }
+      100% { left: 140%; }
+    }
+
+    .hud-device, .terminal-card {
+      animation: borderGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { box-shadow: 0 0 28px rgba(0, 255, 156, 0.08); }
+      50% { box-shadow: 0 0 42px rgba(0, 229, 255, 0.18); }
+    }
+
+    @media (max-width: 680px) {
+      .float-chip, .hud-orbit { display: none; }
     }
 
     .telemetry-item strong {
@@ -1236,7 +1358,7 @@
 
   <!-- Live Telemetry Strip -->
   <div class="telemetry-bar">
-    <span class="telemetry-item"><span class="led"></span> NODE: <strong>TRAVELSPLIT.IN</strong></span>
+    <span class="telemetry-item"><span class="led"></span><span class="sync-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> NODE: <strong>TRAVELSPLIT.IN</strong></span>
     <span class="telemetry-item">BUILD: <strong id="topVerTag">v1.1.4</strong></span>
     <span class="telemetry-item">ENGINE: <strong>JETPACK COMPOSE + CLOUD SYNC</strong></span>
     <span class="telemetry-item">STATUS: <strong>PLAY STORE SOON</strong></span>
@@ -1349,6 +1471,10 @@
         <!-- 4-Tab Interactive Cyber Phone HUD -->
         <div class="hud-device-wrap">
           <div class="hud-radar-ring" aria-hidden="true"></div>
+          <div class="hud-orbit" aria-hidden="true"></div>
+          <div class="hud-orbit inner" aria-hidden="true"></div>
+          <div class="float-chip top-left" aria-hidden="true">+&#8377;3,600 SPLIT // @sakshi</div>
+          <div class="float-chip bot-right" aria-hidden="true">UPI_INTENT &#10003; SETTLED</div>
           <div class="hud-device">
             <div class="hud-screen">
               <div class="hud-statusbar">
