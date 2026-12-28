@@ -3,40 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TravelSplit — Smart Group Travel &amp; Daily Expense Tracker</title>
-  <meta name="description" content="Split trip and daily roommate expenses effortlessly. Features Trip & General Groups, Notification Center, @username invites, QR sharing, and one-tap UPI settlements." />
-  <meta name="theme-color" content="#0B111E" />
-  <meta property="og:title" content="TravelSplit — Smart Group Travel & Daily Expense Tracker" />
-  <meta property="og:description" content="Track group trips and daily expenses with multi-payer splits, @username invites, and instant UPI settlements." />
+  <title>TRAVELSPLIT // Smart Group Travel &amp; Expense Engine v1.1.4</title>
+  <meta name="description" content="TravelSplit v1.1.4 — Cyber-fast group travel & daily expense tracker. Trip & General Groups, Notification Center, @username lookup, QR invites, and 1-tap UPI settlements." />
+  <meta name="theme-color" content="#04070D" />
+  <meta property="og:title" content="TravelSplit // Smart Group Expense Engine" />
+  <meta property="og:description" content="Split trip and roommate bills with multi-payer tracking, @username invites, QR deep links, and instant UPI settlements." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://travelsplit.in" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310B981'/%3E%3Cpath d='M18 33L46 18L36 46L30 35L18 33Z' fill='%230B111E'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2304070D' stroke='%2300FF9C' stroke-width='4'/%3E%3Cpath d='M18 33L46 18L36 46L30 35L18 33Z' fill='%2300FF9C'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0B111E;
-      --bg-elevated: #11192B;
-      --surface: #162033;
-      --surface-hover: #1C2840;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --text: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-      --emerald: #10B981;
-      --emerald-dark: #059669;
-      --emerald-soft: rgba(16, 185, 129, 0.12);
-      --sky: #0EA5E9;
-      --sky-soft: rgba(14, 165, 233, 0.12);
-      --amber: #F59E0B;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --danger: #EF4444;
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --shadow-lg: 0 24px 48px -12px rgba(2, 6, 23, 0.65);
+      --bg: #04070D;
+      --bg-panel: #080E1A;
+      --surface: #0C1526;
+      --surface-2: #111D33;
+      --border: rgba(0, 255, 156, 0.18);
+      --border-cyan: rgba(0, 229, 255, 0.24);
+      --border-dim: rgba(148, 163, 184, 0.16);
+      --text: #E6F1FF;
+      --text-dim: #8B9BB4;
+      --neon: #00FF9C;
+      --cyan: #00E5FF;
+      --amber: #FFB800;
+      --danger: #FF4D6D;
+      --font-display: 'Chakra Petch', sans-serif;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
     * {
@@ -50,237 +45,320 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
+      font-family: var(--font-sans);
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    .mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    .mono { font-family: var(--font-mono); }
+    .display { font-family: var(--font-display); }
+
+    /* Subtle Cyber Scanline + Radial Glow */
+    .cyber-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at 12% 10%, rgba(0, 255, 156, 0.08), transparent 60%),
+        radial-gradient(560px circle at 88% 18%, rgba(0, 229, 255, 0.08), transparent 60%),
+        radial-gradient(500px circle at 50% 92%, rgba(0, 255, 156, 0.05), transparent 60%);
     }
 
-    /* Fast Non-Blocking Preloader */
-    #preloader {
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 255, 156, 0.018) 3px,
+        rgba(0, 255, 156, 0.018) 4px
+      );
+    }
+
+    /* Cyber Boot Preloader (Fast & Non-blocking) */
+    #bootLoader {
       position: fixed;
       inset: 0;
       z-index: 9999;
       background: var(--bg);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      padding: 24px;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
-    #preloader.is-hidden {
+    #bootLoader.is-done {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .loader-mark {
-      width: 60px;
-      height: 60px;
-      border-radius: 18px;
-      background: var(--emerald);
-      color: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: loaderFloat 1.1s ease-in-out infinite;
-      box-shadow: 0 12px 32px rgba(16, 185, 129, 0.32);
+    .boot-box {
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      padding: 20px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      box-shadow: 0 0 40px rgba(0, 255, 156, 0.12);
     }
 
-    .loader-track {
-      width: 150px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.16);
+    .boot-head {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--neon);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .boot-lines {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .boot-lines span {
+      color: var(--cyan);
+    }
+
+    .boot-bar-track {
+      height: 5px;
+      background: rgba(0, 255, 156, 0.12);
       overflow: hidden;
     }
 
-    .loader-bar {
+    .boot-bar-fill {
       height: 100%;
-      width: 45%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--emerald), var(--sky));
-      animation: loaderSlide 0.8s ease-in-out infinite;
+      width: 40%;
+      background: linear-gradient(90deg, var(--neon), var(--cyan));
+      animation: bootSweep 0.65s ease-in-out infinite;
     }
 
-    .loader-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-    }
-
-    @keyframes loaderFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-5px) scale(1.03); }
-    }
-
-    @keyframes loaderSlide {
-      0% { transform: translateX(-110%); }
-      100% { transform: translateX(240%); }
+    @keyframes bootSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .loader-mark, .loader-bar { animation: none; }
+      .boot-bar-fill { animation: none; width: 100%; }
       * { scroll-behavior: auto !important; }
-    }
-
-    /* Ambient Background Glow (Subtle & Lightweight) */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(600px circle at 10% 8%, rgba(16, 185, 129, 0.09), transparent 60%),
-        radial-gradient(520px circle at 88% 22%, rgba(14, 165, 233, 0.08), transparent 60%);
     }
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Top Release Strip */
-    .release-strip {
-      background: var(--bg-elevated);
+    /* Telemetry Status Bar */
+    .telemetry-bar {
+      background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
-      padding: 9px 16px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-secondary);
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
-    .release-tag {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      font-size: 11px;
+    .telemetry-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 8px var(--neon);
+      animation: ledPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    @keyframes hudSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes hudScan {
+      0% { transform: translateY(-100%); opacity: 0; }
+      30% { opacity: 0.45; }
+      100% { transform: translateY(220%); opacity: 0; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #cyberNetCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+
+    .telemetry-item strong {
+      color: var(--neon);
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
-    .release-strip a {
-      color: var(--emerald);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .release-strip a:hover {
-      text-decoration: underline;
-    }
-
-    /* Sticky Navbar */
+    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 17, 30, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(4, 7, 13, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
       gap: 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: -0.02em;
     }
 
-    .brand-icon {
+    .brand-hex {
       width: 38px;
       height: 38px;
-      border-radius: 11px;
-      background: var(--emerald);
-      color: var(--bg);
+      border: 1.5px solid var(--neon);
+      background: rgba(0, 255, 156, 0.1);
+      color: var(--neon);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-title span {
+      color: var(--neon);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .nav-link {
-      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-dim);
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
+      letter-spacing: 0.04em;
       transition: color 0.18s ease;
     }
 
     .nav-link:hover {
-      color: var(--text);
+      color: var(--neon);
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-nav-apk {
+    .btn-cyber {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      background: var(--emerald);
-      color: var(--bg);
+      font-family: var(--font-mono);
       font-size: 13px;
       font-weight: 700;
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
       text-decoration: none;
-      transition: background 0.18s ease, transform 0.18s ease;
+      padding: 11px 18px;
+      border: 1px solid var(--neon);
+      background: var(--neon);
+      color: #03070B;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      min-height: 44px;
     }
 
-    .btn-nav-apk:hover {
-      background: #34D399;
+    .btn-cyber:hover {
+      background: #42FFB5;
+      box-shadow: 0 0 22px rgba(0, 255, 156, 0.35);
       transform: translateY(-1px);
     }
 
-    .mobile-menu-btn {
+    .btn-cyber-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 11px 18px;
+      border: 1px solid var(--border-cyan);
+      background: rgba(0, 229, 255, 0.06);
+      color: var(--cyan);
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      transition: background 0.18s ease, border-color 0.18s ease;
+      min-height: 44px;
+    }
+
+    .btn-cyber-outline:hover {
+      background: rgba(0, 229, 255, 0.14);
+      border-color: var(--cyan);
+    }
+
+    .mobile-toggle {
       display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
       width: 42px;
       height: 42px;
-      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--neon);
       align-items: center;
       justify-content: center;
       cursor: pointer;
@@ -289,10 +367,10 @@
     .mobile-drawer {
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       padding: 14px 20px 20px;
+      background: var(--bg-panel);
       border-top: 1px solid var(--border);
-      background: var(--bg-elevated);
     }
 
     .mobile-drawer.is-open {
@@ -300,1163 +378,947 @@
     }
 
     .mobile-drawer a {
-      padding: 11px 12px;
-      border-radius: var(--radius-sm);
-      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
       text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
     }
 
     .mobile-drawer a:hover {
+      border-color: var(--border);
       background: var(--surface);
-      color: var(--text);
+      color: var(--neon);
     }
 
     /* Hero Section */
     .hero {
-      padding: 56px 0 64px;
+      padding: 52px 0 56px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
+      gap: 44px;
       align-items: center;
     }
 
-    .hero-eyebrow {
+    .hud-tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--emerald);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 4.8vw, 52px);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+      border: 1px solid var(--border-cyan);
+      background: rgba(0, 229, 255, 0.06);
+      padding: 5px 12px;
       margin-bottom: 18px;
-    }
-
-    .hero-desc {
-      font-size: clamp(16px, 2vw, 18px);
-      color: var(--text-muted);
-      max-width: 540px;
-      margin-bottom: 28px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: var(--emerald);
-      color: var(--bg);
-      font-size: 15px;
-      font-weight: 700;
-      padding: 14px 24px;
-      border-radius: 12px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.18s ease;
-      min-height: 48px;
-    }
-
-    .btn-primary:hover {
-      background: #34D399;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 600;
-      padding: 14px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
-      min-height: 48px;
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-    }
-
-    .apk-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-    }
-
-    .apk-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Quick Invite Code Bar */
-    .invite-bar {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      max-width: 460px;
-    }
-
-    .invite-bar-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .invite-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    .invite-input {
-      flex: 1;
-      min-width: 0;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      outline: none;
-      transition: border-color 0.18s ease;
-    }
-
-    .invite-input:focus {
-      border-color: var(--emerald);
-    }
-
-    .invite-submit {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.18s ease;
-    }
-
-    .invite-submit:hover {
-      background: var(--surface-hover);
-    }
-
-    .invite-error {
-      font-size: 12px;
-      color: #FCA5A5;
-      margin-top: 6px;
-      display: none;
-    }
-
-    /* Interactive Phone Preview */
-    .phone-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .phone-frame {
-      width: 100%;
-      max-width: 340px;
-      background: #070B14;
-      border: 2px solid rgba(148, 163, 184, 0.22);
-      border-radius: 34px;
-      padding: 12px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .phone-screen {
-      background: var(--bg-elevated);
-      border-radius: 24px;
-      overflow: hidden;
-      min-height: 510px;
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--border);
-    }
-
-    .phone-statusbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 16px 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .phone-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 16px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .phone-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .notif-pill {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .notif-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--emerald);
-      margin-right: 4px;
-    }
-
-    .phone-body {
-      flex: 1;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .app-panel {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      animation: fadePanel 0.22s ease;
-    }
-
-    .app-panel.is-active {
-      display: flex;
-    }
-
-    @keyframes fadePanel {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .app-card-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    .app-balance {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 2px;
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.9vw, 54px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
-    .app-sub {
-      font-size: 12px;
-      color: var(--emerald);
-      font-weight: 600;
-      margin-top: 2px;
+    .hero h1 .hl {
+      color: var(--neon);
+      text-shadow: 0 0 24px rgba(0, 255, 156, 0.28);
     }
 
-    .group-row {
+    .hero-desc {
+      font-size: clamp(15px, 1.9vw, 17.5px);
+      color: var(--text-dim);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      background: var(--bg);
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 26px;
+    }
+
+    .spec-strip span {
+      color: var(--neon);
+    }
+
+    /* Interactive Cyber Terminal Console */
+    .terminal-card {
+      background: #03060C;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .term-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .terminal-body {
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      max-height: 185px;
+      overflow-y: auto;
+      color: #C7D7EE;
+    }
+
+    .term-line { margin-bottom: 4px; }
+    .term-cmd { color: var(--neon); }
+    .term-info { color: var(--cyan); }
+    .term-warn { color: var(--amber); }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
       gap: 8px;
+      padding: 8px 14px;
+      border-top: 1px solid var(--border-dim);
+      background: #050912;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
     }
 
-    .group-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .group-type {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .group-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
+    .terminal-prompt {
+      color: var(--neon);
       white-space: nowrap;
     }
 
-    .group-badge.sky {
-      background: var(--sky-soft);
-      color: var(--sky);
-    }
-
-    .split-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .split-line:last-child {
-      border-bottom: none;
-    }
-
-    .upi-btn {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--emerald);
-      color: var(--bg);
-      font-size: 13px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      margin-top: 6px;
-      transition: background 0.18s ease;
-    }
-
-    .upi-btn:hover {
-      background: #34D399;
-    }
-
-    .upi-btn.is-settled {
-      background: var(--surface-hover);
-      color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .phone-bottomnav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      padding: 6px;
-      gap: 4px;
-    }
-
-    .phone-tab {
+    .terminal-input {
+      flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
-      color: var(--text-muted);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .quick-cmds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 14px 12px;
+      background: #050912;
+    }
+
+    .cmd-chip {
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
-      padding: 8px 4px;
-      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-dim);
+      color: var(--cyan);
+      padding: 3px 9px;
       cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cmd-chip:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+    }
+
+    /* Cyber Phone HUD Mockup */
+    .hud-device-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      transition: background 0.18s ease, color 0.18s ease;
+      gap: 12px;
     }
 
-    .phone-tab.is-active {
+    .hud-device {
+      width: 100%;
+      max-width: 356px;
+      background: #060B15;
+      border: 1.5px solid var(--border);
+      padding: 12px;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      box-shadow: 0 0 42px rgba(0, 255, 156, 0.09);
+    }
+
+    .hud-screen {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      min-height: 525px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hud-statusbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .hud-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
       background: var(--surface);
-      color: var(--emerald);
     }
 
-    .phone-hint {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
+    .hud-screen-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--neon);
     }
 
-    /* Section Headings */
+    .hud-alert-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: rgba(0, 255, 156, 0.1);
+      border: 1px solid var(--border);
+      color: var(--neon);
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .hud-body {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hud-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hud-panel.is-active {
+      display: flex;
+      animation: hudSlideIn 0.24s ease;
+    }
+
+    .hud-box {
+      background: var(--surface);
+      border: 1px solid var(--border-dim);
+      padding: 12px;
+    }
+
+    .hud-box-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hud-amount {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      background: #050912;
+      border: 1px solid var(--border-dim);
+      font-size: 12.5px;
+      gap: 8px;
+    }
+
+    .badge-neon {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      color: var(--neon);
+      background: rgba(0, 255, 156, 0.08);
+    }
+
+    .badge-cyan {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    .hud-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      background: #04070D;
+    }
+
+    .hud-tab {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 11px 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      border-right: 1px solid var(--border-dim);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .hud-tab:last-child { border-right: none; }
+
+    .hud-tab.is-active {
+      background: var(--surface);
+      color: var(--neon);
+      box-shadow: inset 0 2px 0 var(--neon);
+    }
+
+    /* Section Headers */
     .section {
-      padding: 64px 0;
+      padding: 60px 0;
     }
 
-    .section-header {
-      max-width: 660px;
-      margin-bottom: 36px;
+    .section-head {
+      margin-bottom: 32px;
+      max-width: 680px;
     }
 
     .section-kicker {
+      font-family: var(--font-mono);
       font-size: 12px;
-      font-weight: 700;
-      color: var(--emerald);
-      text-transform: uppercase;
+      color: var(--neon);
       letter-spacing: 0.08em;
-      margin-bottom: 8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
-    .section-header h2 {
-      font-size: clamp(26px, 3.6vw, 36px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
       margin-bottom: 10px;
     }
 
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 16px;
+    .section-head p {
+      color: var(--text-dim);
+      font-size: 15.5px;
     }
 
     /* Features Grid */
-    .features-grid {
+    .modules-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
-    .feature-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px;
+    .module-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      padding: 22px;
+      position: relative;
       transition: border-color 0.2s ease, transform 0.2s ease;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
     }
 
-    .feature-card:hover {
-      border-color: var(--border-strong);
+    .module-card:hover {
+      border-color: var(--neon);
       transform: translateY(-2px);
     }
 
-    .feature-head {
+    .module-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .feature-svg {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--emerald);
-      display: flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    .feature-tag {
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
-      color: var(--sky);
-      background: var(--sky-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
     }
 
-    .feature-card h3 {
-      font-size: 17px;
+    .module-id { color: var(--text-dim); }
+    .module-status { color: var(--neon); }
+
+    .module-card h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
       font-weight: 700;
+      letter-spacing: 0.02em;
       margin-bottom: 8px;
       color: var(--text);
     }
 
-    .feature-card p {
+    .module-card p {
       font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.6;
+      color: var(--text-dim);
     }
 
-    /* Interactive Split Simulator */
-    .simulator-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
+    /* Dual Interactive Tools: Debt Matrix + QR Invite Forge */
+    .tools-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: start;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
     }
 
-    .sim-controls {
+    .tool-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .sim-presets {
+    .tool-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--cyan);
+      letter-spacing: 0.03em;
+    }
+
+    .mode-switch {
       display: flex;
+      gap: 8px;
       flex-wrap: wrap;
-      gap: 8px;
     }
 
-    .preset-btn {
+    .mode-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 12px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      border: 1px solid var(--border-dim);
+      color: var(--text-dim);
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
-    .preset-btn.is-active {
-      background: var(--emerald-soft);
-      border-color: var(--emerald);
-      color: var(--emerald);
+    .mode-btn.is-active {
+      border-color: var(--neon);
+      color: var(--neon);
+      background: rgba(0, 255, 156, 0.08);
     }
 
-    .sim-input-row {
+    .sim-form {
       display: grid;
-      grid-template-columns: 1fr 110px auto;
+      grid-template-columns: 1fr 110px 110px;
       gap: 8px;
     }
 
-    .sim-input, .sim-select {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+    .cyber-input, .cyber-select {
+      background: #04070D;
+      border: 1px solid var(--border-dim);
       color: var(--text);
       padding: 10px 12px;
-      font-size: 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
       outline: none;
       min-width: 0;
     }
 
-    .sim-input:focus, .sim-select:focus {
-      border-color: var(--emerald);
+    .cyber-input:focus, .cyber-select:focus {
+      border-color: var(--neon);
     }
 
-    .sim-list {
+    .matrix-output {
+      background: #04070D;
+      border: 1px solid var(--border-dim);
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 210px;
-      overflow-y: auto;
     }
 
-    .sim-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface);
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      gap: 8px;
-    }
-
-    .sim-remove {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 14px;
-      padding: 2px 6px;
-    }
-
-    .sim-remove:hover {
-      color: var(--danger);
-    }
-
-    .sim-results {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
-
-    .sim-results h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .sim-summary {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .settlement-list {
+    .qr-preview-box {
+      background: #04070D;
+      border: 1px solid var(--border-cyan);
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .settlement-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: var(--surface);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
+      gap: 14px;
+      text-align: center;
     }
 
-    .settlement-amount {
-      color: var(--emerald);
-      font-weight: 700;
+    .qr-svg-frame {
+      background: #F8FAFC;
+      padding: 10px;
+      border: 2px solid var(--neon);
+      display: inline-block;
     }
 
-    /* Changelog Section */
+    /* Changelog & Support */
     .changelog-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
     }
 
-    .release-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 26px;
+    .log-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      padding: 24px;
     }
 
-    .release-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .version-pill {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .release-notes-list {
+    .log-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      font-size: 14px;
-      color: var(--text-secondary);
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-dim);
+      margin-top: 14px;
     }
 
-    .release-notes-list li {
-      padding-left: 18px;
-      position: relative;
+    .log-list li::before {
+      content: "> ";
+      font-family: var(--font-mono);
+      color: var(--neon);
+      font-weight: 700;
     }
 
-    .release-notes-list li::before {
-      content: "•";
-      position: absolute;
-      left: 4px;
-      color: var(--emerald);
-      font-weight: 800;
-    }
-
-    /* Support Banner */
-    .support-panel {
-      background: var(--bg-elevated);
+    .support-bar {
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 32px;
+      padding: 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-    }
-
-    .support-copy {
-      max-width: 580px;
-    }
-
-    .support-copy h2 {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .support-copy p {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0 40px;
-      margin-top: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .footer-links {
-      display: flex;
       gap: 20px;
-      flex-wrap: wrap;
     }
 
-    .footer-links a {
-      color: var(--text-muted);
+    footer {
+      border-top: 1px solid var(--border-dim);
+      padding: 28px 0 36px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--cyan);
       text-decoration: none;
     }
 
-    .footer-links a:hover {
-      color: var(--text);
+    footer a:hover {
+      color: var(--neon);
     }
 
-    /* Responsive Breakpoints */
     @media (max-width: 960px) {
       .hero-grid,
-      .simulator-box,
+      .tools-grid,
       .changelog-grid {
         grid-template-columns: 1fr;
       }
 
-      .features-grid {
+      .modules-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 680px) {
       .nav-links,
-      .nav-actions .btn-nav-apk {
+      .nav-actions .btn-cyber {
         display: none;
       }
 
-      .mobile-menu-btn {
+      .mobile-toggle {
         display: inline-flex;
       }
 
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sim-form {
+        grid-template-columns: 1fr;
+      }
+
       .hero {
-        padding: 34px 0 44px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .sim-input-row {
-        grid-template-columns: 1fr;
-      }
-
-      .simulator-box {
-        padding: 20px;
-      }
-
-      .support-panel {
-        padding: 24px 20px;
+        padding: 32px 0 40px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Fast Preloader Animation -->
-  <div id="preloader" aria-hidden="true">
-    <div class="loader-mark">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 2L11 13" />
-        <path d="M22 2L15 22L11 13L2 9L22 2Z" />
-      </svg>
+  <!-- Cyber Boot Preloader -->
+  <div id="bootLoader" aria-hidden="true">
+    <div class="boot-box">
+      <div class="boot-head">
+        <span>TRAVELSPLIT_OS // BOOT</span>
+        <span id="bootVersion">v1.1.4</span>
+      </div>
+      <div class="boot-lines">
+        &gt; Initializing expense matrix... <span>[OK]</span><br />
+        &gt; Syncing @username &amp; UPI intents... <span>[OK]</span><br />
+        &gt; Mounting travelsplit.in HUD... <span>[READY]</span>
+      </div>
+      <div class="boot-bar-track">
+        <div class="boot-bar-fill"></div>
+      </div>
     </div>
-    <div class="loader-track">
-      <div class="loader-bar"></div>
-    </div>
-    <div class="loader-label">Loading TravelSplit...</div>
   </div>
 
-  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="cyber-backdrop" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <canvas id="cyberNetCanvas" aria-hidden="true"></canvas>
 
-  <!-- Top Version Strip -->
-  <div class="release-strip">
-    <span class="release-tag" id="topVersionBadge">v1.1.4 Live</span>
-    <span>Notification Center, enhanced @username invites &amp; Trip/General dual-mode groups.</span>
-    <a href="#changelog">See what's new &rarr;</a>
+  <!-- Live Telemetry Strip -->
+  <div class="telemetry-bar">
+    <span class="telemetry-item"><span class="led"></span> NODE: <strong>TRAVELSPLIT.IN</strong></span>
+    <span class="telemetry-item">BUILD: <strong id="topVerTag">v1.1.4</strong></span>
+    <span class="telemetry-item">ENGINE: <strong>JETPACK COMPOSE + CLOUD SYNC</strong></span>
+    <span class="telemetry-item">STATUS: <strong>PLAY STORE SOON</strong></span>
   </div>
 
-  <!-- Sticky Navigation -->
+  <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 2L11 13" />
-            <path d="M22 2L15 22L11 13L2 9L22 2Z" />
-          </svg>
+        <span class="brand-hex" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         </span>
-        <span>TravelSplit</span>
+        <span class="brand-title">TRAVEL<span>SPLIT</span></span>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#features" class="nav-link">Features</a>
-        <a href="#calculator" class="nav-link">Split Demo</a>
-        <a href="#changelog" class="nav-link">Changelog</a>
-        <a href="#support" class="nav-link">Support</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#modules" class="nav-link">[01_MODULES]</a>
+        <a href="#workbench" class="nav-link">[02_WORKBENCH]</a>
+        <a href="#changelog" class="nav-link">[03_PATCHES]</a>
+        <a href="#support" class="nav-link">[04_COMMS]</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" class="btn-nav-apk" id="navDownloadBtn">
-          Download APK
+        <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" class="btn-cyber" id="navApkBtn">
+          GET APK v1.1.4
         </a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#features">Features</a>
-      <a href="#calculator">Interactive Split Demo</a>
-      <a href="#changelog">What's New (v1.1.4)</a>
-      <a href="#support">Support &amp; Feedback</a>
-      <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" id="drawerDownloadBtn" style="color: var(--emerald);">Download Android APK</a>
+      <a href="#modules">[01] App Modules</a>
+      <a href="#workbench">[02] Split Matrix &amp; QR Forge</a>
+      <a href="#changelog">[03] Release Changelog</a>
+      <a href="#support">[04] Support Comms</a>
+      <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" id="drawerApkBtn" style="color: var(--neon);">&gt; Download Android APK (v1.1.4)</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero + Interactive Cyber Terminal + 4-Tab Phone HUD -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="hero-eyebrow">Native Android App &bull; Real-Time Sync</div>
-          <h1>Split trip &amp; daily expenses without the awkward math.</h1>
+          <div class="hud-tag">SYS_ARCH // ANDROID NATIVE &bull; REALTIME SYNC</div>
+          <h1>Split Group Expenses With <span class="hl">Zero Friction</span>.</h1>
           <p class="hero-desc">
-            Built for road trips, Goa getaways, and everyday flatmate bills. Track multi-payer expenses, invite friends via <span class="mono">@username</span> or QR code, and settle up in one tap with UPI.
+            Engineered for road trips, hostel groups, and daily flatmate bills. Run multi-payer splits, track budgets &amp; checklists, invite via <span class="mono" style="color:var(--cyan);">@username</span> or QR, and settle via 1-tap UPI intent.
           </p>
 
-          <div class="hero-cta">
-            <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" class="btn-primary" id="heroDownloadBtn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span id="heroDownloadText">Download APK (v1.1.4)</span>
+          <div class="hero-actions">
+            <a href="https://github.com/developer002218/travelsplit-web/releases/download/v1.1.4/Travelsplit_v1.1.4.apk" class="btn-cyber" id="heroApkBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="heroApkText">DOWNLOAD APK (v1.1.4)</span>
             </a>
-            <a href="#calculator" class="btn-secondary">
-              Try Split Calculator
+            <a href="#workbench" class="btn-cyber-outline">
+              LAUNCH SPLIT MATRIX
             </a>
           </div>
 
-          <div class="apk-meta">
-            <span>&#10003; Android 8.0+ (Jetpack Compose)</span>
-            <span>&#10003; 68.9 MB Direct APK</span>
-            <span>&#10003; Google Play Coming Soon</span>
+          <div class="spec-strip">
+            <div><span>[+]</span> 68.9 MB Signed APK</div>
+            <div><span>[+]</span> Trip &amp; General Modes</div>
+            <div><span>[+]</span> UPI Deep-Link Ready</div>
           </div>
 
-          <div class="invite-bar">
-            <label for="inviteCodeInput" class="invite-bar-label">Have a 5-character group invite code?</label>
-            <form class="invite-form" id="inviteForm">
-              <input
-                type="text"
-                id="inviteCodeInput"
-                class="invite-input mono"
-                maxlength="5"
-                placeholder="e.g. A7K92"
-                autocomplete="off"
-                aria-label="5-character group invite code"
-              />
-              <button type="submit" class="invite-submit">Join Group</button>
+          <!-- Interactive TS-CLI Terminal -->
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <div class="term-dots">
+                <i style="background:#FF5F56;"></i>
+                <i style="background:#FFBD2E;"></i>
+                <i style="background:#27C93F;"></i>
+              </div>
+              <span>ts-cli@travelsplit.in:~</span>
+            </div>
+            <div class="terminal-body" id="termOutput" aria-live="polite">
+              <div class="term-line"><span class="term-cmd">$</span> status --app travelsplit</div>
+              <div class="term-line"><span class="term-info">[OK]</span> TravelSplit v1.1.4 active | Notification Center + @username + UPI Intent</div>
+              <div class="term-line"><span class="term-warn">[TIP]</span> Type <strong>help</strong>, <strong>split 3600 4</strong>, <strong>features</strong>, or <strong>join GOA26</strong> below.</div>
+            </div>
+            <form class="terminal-input-row" id="termForm">
+              <span class="terminal-prompt">root@ts:~$</span>
+              <input type="text" id="termInput" class="terminal-input" placeholder="enter command (try: help)" autocomplete="off" />
             </form>
-            <div class="invite-error" id="inviteError">Please enter a valid 5-character alphanumeric code.</div>
+            <div class="quick-cmds">
+              <button type="button" class="cmd-chip" data-cmd="features">features</button>
+              <button type="button" class="cmd-chip" data-cmd="split 4800 4">split 4800 4</button>
+              <button type="button" class="cmd-chip" data-cmd="changelog">changelog</button>
+              <button type="button" class="cmd-chip" data-cmd="join GOA26">join GOA26</button>
+              <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+            </div>
           </div>
         </div>
 
-        <!-- Interactive App Preview -->
-        <div class="phone-stage">
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <div class="phone-statusbar">
-                <span>9:41</span>
-                <span class="mono" id="phoneVersionLabel">v1.1.4</span>
+        <!-- 4-Tab Interactive Cyber Phone HUD -->
+        <div class="hud-device-wrap">
+          <div class="hud-device">
+            <div class="hud-screen">
+              <div class="hud-statusbar">
+                <span>NET: 5G // SYNCED</span>
+                <span id="hudPhoneVer">v1.1.4</span>
               </div>
-              <div class="phone-topbar">
-                <span class="phone-title" id="phoneHeaderTitle">Overview</span>
-                <button type="button" class="notif-pill" id="notifToggleBtn">
-                  <span class="notif-dot" id="notifDot"></span><span id="notifCount">2 Alerts</span>
-                </button>
+              <div class="hud-topbar">
+                <span class="hud-screen-title" id="hudTitle">01_OVERVIEW</span>
+                <button type="button" class="hud-alert-btn" id="hudNotifBtn">ALERTS [2]</button>
               </div>
 
-              <div class="phone-body">
-                <!-- Panel 1: Dashboard -->
-                <div class="app-panel is-active" id="panel-dashboard">
-                  <div class="app-card">
-                    <div class="app-card-label">Active Group Spend</div>
-                    <div class="app-balance mono">&#8377;24,850</div>
-                    <div class="app-sub">You are owed &#8377;1,420 across 2 groups</div>
+              <div class="hud-body">
+                <!-- Tab 1: Overview -->
+                <div class="hud-panel is-active" id="hud-overview">
+                  <div class="hud-box">
+                    <div class="hud-box-label">Net Group Balance</div>
+                    <div class="hud-amount">&#8377;24,850</div>
+                    <div style="font-size:12px; color:var(--neon); font-family:var(--font-mono); margin-top:3px;">+&#8377;1,420 owed to you</div>
                   </div>
-
-                  <div class="group-row">
+                  <div class="hud-row">
                     <div>
-                      <div class="group-name">Goa Escape '26</div>
-                      <div class="group-type">4 members &bull; Checklist &amp; Budget</div>
+                      <strong>Goa Escape '26</strong>
+                      <div style="font-size:11px; color:var(--text-dim);">Budget &bull; Planner &bull; Checklist</div>
                     </div>
-                    <span class="group-badge">Trip Group</span>
+                    <span class="badge-neon">TRIP_MODE</span>
                   </div>
-
-                  <div class="group-row">
+                  <div class="hud-row">
                     <div>
-                      <div class="group-name">Flat 402 Expenses</div>
-                      <div class="group-type">3 roommates &bull; Daily bills</div>
+                      <strong>Flat 402 Bills</strong>
+                      <div style="font-size:11px; color:var(--text-dim);">Zero clutter daily tracking</div>
                     </div>
-                    <span class="group-badge sky">General</span>
+                    <span class="badge-cyan">GENERAL</span>
                   </div>
-
-                  <div class="app-card" id="notifPreviewCard" style="display:none; border-color: rgba(16,185,129,0.35);">
-                    <div class="app-card-label" style="color: var(--emerald);">Notification Center</div>
-                    <div style="font-size:12px; color: var(--text-secondary); margin-top:4px;">
-                      <strong>@rahul</strong> added &ldquo;Baga Dinner &#8377;3,600&rdquo; &bull; 2m ago
-                    </div>
-                    <div style="font-size:12px; color: var(--text-muted); margin-top:4px;">
-                      <strong>@ananya</strong> sent a message in Goa Escape
-                    </div>
+                  <div class="hud-box" id="hudNotifDrawer" style="display:none; border-color:var(--neon);">
+                    <div class="hud-box-label" style="color:var(--neon);">Notification Center (Read Sync)</div>
+                    <div style="font-size:12px; margin-top:5px;">&gt; @rahul logged "Baga Dinner &#8377;3,600"</div>
+                    <div style="font-size:12px; color:var(--text-dim); margin-top:3px;">&gt; @ananya pinged in Group Chat</div>
                   </div>
                 </div>
 
-                <!-- Panel 2: Multi-Payer Split -->
-                <div class="app-panel" id="panel-expense">
-                  <div class="app-card">
-                    <div class="app-card-label">New Expense</div>
-                    <div style="font-size:16px; font-weight:700; margin-top:2px;">Baga Beach Shack Dinner</div>
-                    <div class="app-balance mono" style="font-size:22px;">&#8377;3,600</div>
-                    <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Location: North Goa, IN (Optional)</div>
+                <!-- Tab 2: Multi-Payer Split -->
+                <div class="hud-panel" id="hud-split">
+                  <div class="hud-box">
+                    <div class="hud-box-label">Expense Entry // Multi-Payer</div>
+                    <div style="font-size:15px; font-weight:700; margin-top:3px;">North Goa Villa &amp; Scooters</div>
+                    <div class="hud-amount" style="font-size:21px;">&#8377;7,200</div>
+                    <div style="font-size:11px; color:var(--text-dim); font-family:var(--font-mono); margin-top:3px;">LOC: Anjuna, IN (Optional)</div>
                   </div>
-
-                  <div class="app-card">
-                    <div class="app-card-label" style="margin-bottom:6px;">Co-Payers (Multi-Payer)</div>
-                    <div class="split-line">
-                      <span>@rahul</span>
-                      <span class="mono" style="color:var(--emerald);">&#8377;2,400</span>
-                    </div>
-                    <div class="split-line">
-                      <span>@ananya</span>
-                      <span class="mono" style="color:var(--emerald);">&#8377;1,200</span>
-                    </div>
-                    <div class="split-line">
-                      <span>Split equally (4 members)</span>
-                      <span class="mono">&#8377;900 / each</span>
-                    </div>
-                  </div>
+                  <div class="hud-row"><span>@rahul (Co-Payer)</span><span class="mono" style="color:var(--neon);">&#8377;5,000</span></div>
+                  <div class="hud-row"><span>@ananya (Co-Payer)</span><span class="mono" style="color:var(--neon);">&#8377;2,200</span></div>
+                  <div class="hud-row"><span>Equal Split (4 pax)</span><span class="mono" style="color:var(--cyan);">&#8377;1,800 / ea</span></div>
                 </div>
 
-                <!-- Panel 3: Settle Up -->
-                <div class="app-panel" id="panel-settle">
-                  <div class="app-card">
-                    <div class="app-card-label">Simplified Settlement</div>
-                    <div style="font-size:14px; font-weight:700; margin-top:4px;">You &rarr; @rahul</div>
-                    <div class="app-balance mono" style="font-size:22px;">&#8377;900</div>
-                    <button type="button" class="upi-btn" id="demoUpiBtn">Pay via UPI Intent</button>
+                <!-- Tab 3: UPI Settle -->
+                <div class="hud-panel" id="hud-upi">
+                  <div class="hud-box">
+                    <div class="hud-box-label">Optimized Debt Graph</div>
+                    <div style="font-size:15px; font-weight:700; margin-top:4px;">YOU &rarr; @rahul</div>
+                    <div class="hud-amount" style="font-size:22px;">&#8377;1,800</div>
+                    <button type="button" class="btn-cyber" id="hudUpiBtn" style="width:100%; margin-top:10px; font-size:12px;">
+                      EXECUTE UPI INTENT
+                    </button>
                   </div>
+                  <div class="hud-row"><span>Cash Claim Flow</span><span class="badge-cyan">VERIFIED</span></div>
+                  <div class="hud-row"><span>Cloud Sync</span><span class="badge-neon">ENCRYPTED</span></div>
+                </div>
 
-                  <div class="app-card">
-                    <div class="app-card-label" style="margin-bottom:6px;">Quick Join &amp; Share</div>
-                    <div class="split-line">
-                      <span>Invite Code</span>
-                      <span class="mono" style="color:var(--sky);">GOA26</span>
-                    </div>
-                    <div class="split-line">
-                      <span>QR &amp; Deep Link</span>
-                      <span style="color:var(--text-muted);">travelsplit.in/join/GOA26</span>
-                    </div>
+                <!-- Tab 4: QR & Chat -->
+                <div class="hud-panel" id="hud-qr">
+                  <div class="hud-box">
+                    <div class="hud-box-label">Group Deep-Link &amp; @username</div>
+                    <div class="mono" style="font-size:18px; color:var(--neon); margin:6px 0;">CODE: GOA26</div>
+                    <div style="font-size:11.5px; color:var(--text-dim);">travelsplit.in/join/GOA26</div>
                   </div>
+                  <div class="hud-row"><span>@rahul</span><span style="color:var(--neon); font-family:var(--font-mono);">ONLINE</span></div>
+                  <div class="hud-row"><span>@ananya</span><span style="color:var(--cyan); font-family:var(--font-mono);">SETTLED</span></div>
+                  <div class="hud-row"><span>Chat Alerts</span><span class="badge-neon">ACTIVE</span></div>
                 </div>
               </div>
 
-              <div class="phone-bottomnav" role="tablist" aria-label="App screen preview">
-                <button type="button" class="phone-tab is-active" data-tab="dashboard" data-title="Overview" role="tab" aria-selected="true">
-                  <span>Overview</span>
-                </button>
-                <button type="button" class="phone-tab" data-tab="expense" data-title="Add Expense" role="tab" aria-selected="false">
-                  <span>Split</span>
-                </button>
-                <button type="button" class="phone-tab" data-tab="settle" data-title="Settle Up" role="tab" aria-selected="false">
-                  <span>Settle UPI</span>
-                </button>
+              <div class="hud-tabs" role="tablist">
+                <button type="button" class="hud-tab is-active" data-hud="overview" data-title="01_OVERVIEW">HUD</button>
+                <button type="button" class="hud-tab" data-hud="split" data-title="02_MULTI_PAYER">SPLIT</button>
+                <button type="button" class="hud-tab" data-hud="upi" data-title="03_UPI_SETTLE">UPI</button>
+                <button type="button" class="hud-tab" data-hud="qr" data-title="04_QR_&_CHAT">QR/CHAT</button>
               </div>
             </div>
           </div>
-          <div class="phone-hint">Tap the tabs inside the phone to preview TravelSplit v1.1.4</div>
+          <div class="mono" style="font-size:11.5px; color:var(--text-dim);">[INTERACTIVE HUD: CLICK TABS OR ALERTS]</div>
         </div>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="section" id="features">
+    <!-- App Modules Section -->
+    <section class="section" id="modules">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Built for Real Groups</div>
-          <h2>Everything inside TravelSplit</h2>
-          <p>Designed with native Material 3 Jetpack Compose for fast offline-ready UX and real-time cloud sync.</p>
+        <div class="section-head">
+          <div class="section-kicker">// 01_SYSTEM_CAPABILITIES</div>
+          <h2>Core TravelSplit Modules</h2>
+          <p>Every feature built into the TravelSplit Android app — from dual-mode groups to persistent notifications and instant UPI settlements.</p>
         </div>
 
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-head">
-              <div class="feature-svg" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              </div>
-              <span class="feature-tag">New in v1.1.4</span>
-            </div>
+        <div class="modules-grid">
+          <article class="module-card">
+            <div class="module-top"><span class="module-id">MOD_01</span><span class="module-status">[NEW v1.1.4]</span></div>
             <h3>Notification Center</h3>
-            <p>Persistent notification read status and real-time group chat alerts so nobody misses an added expense or settlement claim.</p>
+            <p>Centralized activity feed with persistent read status and improved real-time group chat notifications.</p>
           </article>
 
-          <article class="feature-card">
-            <div class="feature-head">
-              <div class="feature-svg" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
-              </div>
-              <span class="feature-tag">Enhanced</span>
-            </div>
-            <h3>@username &amp; QR Invites</h3>
-            <p>Look up friends by @username, scan clean QR codes, or share a 5-character <span class="mono">travelsplit.in/join</span> deep link.</p>
+          <article class="module-card">
+            <div class="module-top"><span class="module-id">MOD_02</span><span class="module-status">[ENHANCED]</span></div>
+            <h3>@username Identity</h3>
+            <p>Instant @username lookup, member profiles, and frictionless group invitations without sharing phone numbers.</p>
           </article>
 
-          <article class="feature-card">
-            <div class="feature-head">
-              <div class="feature-svg" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-              <span class="feature-tag">Dual-Mode</span>
-            </div>
+          <article class="module-card">
+            <div class="module-top"><span class="module-id">MOD_03</span><span class="module-status">[DUAL-MODE]</span></div>
             <h3>Trip &amp; General Groups</h3>
-            <p>Use Trip Groups with budgets, planners &amp; checklists, or switch to streamlined General Groups for daily roommate bills.</p>
+            <p>Trip Groups include budgets, planners &amp; checklists. General Groups strip clutter for fast daily roommate bills.</p>
           </article>
 
-          <article class="feature-card">
-            <div class="feature-head">
-              <div class="feature-svg" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              </div>
-              <span class="feature-tag">Smart Math</span>
-            </div>
-            <h3>Multi-Payer Splits</h3>
-            <p>Handle multiple co-payers on a single bill, optional Indian location suggestions, and automatic debt simplification.</p>
+          <article class="module-card">
+            <div class="module-top"><span class="module-id">MOD_04</span><span class="module-status">[CORE]</span></div>
+            <h3>Multi-Payer Split Engine</h3>
+            <p>Log multiple co-payers on a single bill, attach optional Indian place suggestions, and auto-simplify debts.</p>
           </article>
 
-          <article class="feature-card">
-            <div class="feature-head">
-              <div class="feature-svg" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </div>
-              <span class="feature-tag">1-Tap</span>
-            </div>
-            <h3>UPI &amp; Cash Settlements</h3>
-            <p>Launch your favorite UPI app directly with pre-filled amounts or record cash claims with instant group balance updates.</p>
+          <article class="module-card">
+            <div class="module-top"><span class="module-id">MOD_05</span><span class="module-status">[PAYMENTS]</span></div>
+            <h3>UPI Intent &amp; Cash Claims</h3>
+            <p>Launch any UPI app with pre-filled amounts or record cash settlements with claim verification.</p>
           </article>
 
-          <article class="feature-card">
-            <div class="feature-head">
-              <div class="feature-svg" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </div>
-              <span class="feature-tag">Secured</span>
-            </div>
-            <h3>Cloud Sync &amp; Updates</h3>
-            <p>Hardened authentication rules, private cloud synchronization, and seamless in-app update checks powered by TravelSplit Hub.</p>
+          <article class="module-card">
+            <div class="module-top"><span class="module-id">MOD_06</span><span class="module-status">[SECURE]</span></div>
+            <h3>QR Join &amp; Cloud Security</h3>
+            <p>Scan-ready QR codes, <span class="mono">/join/CODE</span> deep links, hardened auth rules, and automatic in-app updates.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Split Simulator -->
-    <section class="section" id="calculator">
+    <!-- Interactive Workbench: Debt Matrix + QR Invite Forge -->
+    <section class="section" id="workbench">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Interactive Preview</div>
-          <h2>Test TravelSplit's Debt Simplification</h2>
-          <p>Add an expense below or pick a preset to see how TravelSplit minimizes the number of UPI transfers needed to settle a group.</p>
+        <div class="section-head">
+          <div class="section-kicker">// 02_LIVE_WORKBENCH</div>
+          <h2>Debt Matrix &amp; Invite Forge</h2>
+          <p>Test TravelSplit's debt simplification algorithm or generate a live 5-character group invite link &amp; QR matrix.</p>
         </div>
 
-        <div class="simulator-box">
-          <div class="sim-controls">
-            <div class="sim-presets" role="group" aria-label="Trip presets">
-              <button type="button" class="preset-btn is-active" data-preset="goa">Goa Road Trip</button>
-              <button type="button" class="preset-btn" data-preset="flat">Flat 402 Roommates</button>
+        <div class="tools-grid">
+          <!-- Debt Simplifier -->
+          <div class="tool-panel">
+            <div class="tool-title">MATRIX_SETTLE // DEBT SIMPLIFIER</div>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn is-active" data-preset="goa">TRIP_MODE: GOA</button>
+              <button type="button" class="mode-btn" data-preset="flat">GENERAL_MODE: FLAT 402</button>
             </div>
 
-            <form class="sim-input-row" id="simForm">
-              <input type="text" id="simTitle" class="sim-input" placeholder="Expense (e.g. Fuel)" required />
-              <input type="number" id="simAmount" class="sim-input mono" placeholder="₹ Amount" min="1" required />
-              <select id="simPayer" class="sim-select" aria-label="Who paid">
-                <option value="Aarav">Aarav paid</option>
-                <option value="Priya">Priya paid</option>
-                <option value="Kabir">Kabir paid</option>
+            <form class="sim-form" id="simForm">
+              <input type="text" id="simTitle" class="cyber-input" placeholder="Expense label" required />
+              <input type="number" id="simAmount" class="cyber-input" placeholder="₹ Amt" min="1" required />
+              <select id="simPayer" class="cyber-select" aria-label="Payer">
+                <option value="Aarav">Aarav</option>
+                <option value="Priya">Priya</option>
+                <option value="Kabir">Kabir</option>
               </select>
-              <button type="submit" class="btn-primary" style="grid-column: 1 / -1; min-height: 42px; padding: 10px 18px;">
-                + Add Expense to Group
-              </button>
+              <button type="submit" class="btn-cyber" style="grid-column: 1 / -1;">+ INJECT EXPENSE</button>
             </form>
 
-            <div class="sim-list" id="simExpenseList" aria-live="polite"></div>
+            <div class="matrix-output" id="simList"></div>
+            <div class="matrix-output" style="border-color: var(--border);">
+              <div class="mono" style="font-size:12px; color:var(--neon);" id="simSummary">TOTAL: ₹0 // SHARE: ₹0</div>
+              <div id="simSettlements" style="display:flex; flex-direction:column; gap:6px;"></div>
+            </div>
           </div>
 
-          <div class="sim-results">
-            <h3>Simplified Settlements</h3>
-            <p class="sim-summary" id="simSummaryText">Total spend: ₹0 &bull; Per person: ₹0</p>
-            <div class="settlement-list" id="simSettlementList"></div>
+          <!-- QR & Deep Link Invite Forge -->
+          <div class="tool-panel">
+            <div class="tool-title">INVITE_FORGE // /JOIN/CODE</div>
+            <p style="font-size:13.5px; color:var(--text-dim);">
+              Enter any 5-character TravelSplit group code to preview its live matrix QR and launch the Android deep-link page.
+            </p>
+            <form id="forgeForm" style="display:flex; gap:8px;">
+              <input type="text" id="forgeInput" class="cyber-input" maxlength="5" value="GOA26" style="flex:1; letter-spacing:0.2em; text-transform:uppercase; font-weight:700;" aria-label="5-character group code" />
+              <button type="submit" class="btn-cyber">OPEN LINK</button>
+            </form>
+
+            <div class="qr-preview-box">
+              <div class="qr-svg-frame" id="qrMatrixContainer" aria-label="Generated group QR matrix"></div>
+              <div>
+                <div class="mono" style="font-size:13px; color:var(--neon);" id="forgeUrlPreview">https://travelsplit.in/join/GOA26</div>
+                <div class="mono" style="font-size:11px; color:var(--text-dim); margin-top:4px;">intent://travelsplit.app/join/<span id="forgeIntentCode">GOA26</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1465,19 +1327,19 @@
     <!-- Changelog Section -->
     <section class="section" id="changelog">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Release History</div>
-          <h2>What's New in TravelSplit</h2>
-          <p>Actively maintained and synced directly with our official GitHub releases.</p>
+        <div class="section-head">
+          <div class="section-kicker">// 03_PATCH_NOTES</div>
+          <h2>Release Changelog</h2>
+          <p>Synced with <span class="mono">version.json</span> and GitHub Releases.</p>
         </div>
 
         <div class="changelog-grid">
-          <div class="release-card">
-            <div class="release-card-top">
-              <h3 style="font-size:20px; font-weight:800;" id="latestReleaseTitle">TravelSplit v1.1.4 — Major Update</h3>
-              <span class="version-pill" id="latestReleaseBadge">Latest Release</span>
+          <div class="log-box" style="border-color: var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3 class="display" style="font-size:20px; color:var(--neon);" id="logLatestTitle">RELEASE v1.1.4</h3>
+              <span class="badge-neon">LATEST</span>
             </div>
-            <ul class="release-notes-list" id="latestReleaseNotes">
+            <ul class="log-list">
               <li>New Notification Center with persistent read status</li>
               <li>Improved chat notifications &amp; group invitations</li>
               <li>Enhanced @username lookup system</li>
@@ -1487,14 +1349,14 @@
             </ul>
           </div>
 
-          <div class="release-card">
-            <div class="release-card-top">
-              <h3 style="font-size:18px; font-weight:700;">TravelSplit v1.1.3</h3>
-              <span class="version-pill" style="background:var(--sky-soft); color:var(--sky);">Previous</span>
+          <div class="log-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3 class="display" style="font-size:20px; color:var(--cyan);">RELEASE v1.1.3</h3>
+              <span class="badge-cyan">PREVIOUS</span>
             </div>
-            <ul class="release-notes-list">
+            <ul class="log-list">
               <li>Added General Groups alongside Trip Groups</li>
-              <li>Streamlined General Group UI (no extra planner clutter)</li>
+              <li>Streamlined General Group UI (removed extra planner clutter)</li>
               <li>Indian local place suggestions &amp; optional location</li>
               <li>QR code, bottom navigation &amp; member profile polish</li>
             </ul>
@@ -1506,14 +1368,13 @@
     <!-- Support Section -->
     <section class="section" id="support">
       <div class="container">
-        <div class="support-panel">
-          <div class="support-copy">
-            <div class="section-kicker">Official Support Desk</div>
-            <h2>Questions, bugs, or feature ideas?</h2>
-            <p>We are actively polishing TravelSplit ahead of our Google Play Store launch. Reach out directly and we'll get back to you.</p>
+        <div class="support-bar">
+          <div style="max-width:580px;">
+            <div class="section-kicker">// 04_DIRECT_COMMS</div>
+            <h2 class="display" style="font-size:26px; text-transform:uppercase; margin-bottom:6px;">Bug Report or Feature Request?</h2>
+            <p style="font-size:14.5px; color:var(--text-dim);">Reach out directly to our engineering &amp; support desk while we prepare TravelSplit for Google Play Store.</p>
           </div>
-          <a href="mailto:travelsplit.support01@gmail.com" class="btn-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:travelsplit.support01@gmail.com" class="btn-cyber">
             travelsplit.support01@gmail.com
           </a>
         </div>
@@ -1522,270 +1383,399 @@
   </main>
 
   <footer class="container">
-    <div>
-      &copy; 2026 <strong>TravelSplit</strong>. Designed &amp; Developed by <strong>Akhand Pratap Singh</strong>.
-    </div>
-    <div class="footer-links">
-      <a href="#features">Features</a>
-      <a href="#calculator">Split Demo</a>
-      <a href="#changelog">Changelog</a>
-      <a href="https://github.com/developer002218/travelsplit-web" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <div>&copy; 2026 TRAVELSPLIT // DESIGNED &amp; DEVELOPED BY <strong style="color:var(--text);">AKHAND PRATAP SINGH</strong></div>
+    <div style="display:flex; gap:18px; flex-wrap:wrap;">
+      <a href="#modules">MODULES</a>
+      <a href="#workbench">WORKBENCH</a>
+      <a href="https://github.com/developer002218/travelsplit-web" target="_blank" rel="noopener noreferrer">GITHUB_REPO</a>
     </div>
   </footer>
 
   <script>
     (function () {
-      // 1. Fast, non-blocking preloader dismissal
-      const preloader = document.getElementById('preloader');
-      function hidePreloader() {
-        if (preloader && !preloader.classList.contains('is-hidden')) {
-          preloader.classList.add('is-hidden');
+      // 1. Fast cyber boot preloader
+      const bootLoader = document.getElementById('bootLoader');
+      function dismissBoot() {
+        if (bootLoader && !bootLoader.classList.contains('is-done')) {
+          bootLoader.classList.add('is-done');
         }
       }
       if (document.readyState === 'complete') {
-        setTimeout(hidePreloader, 260);
+        setTimeout(dismissBoot, 280);
       } else {
-        window.addEventListener('load', () => setTimeout(hidePreloader, 260), { once: true });
-        setTimeout(hidePreloader, 750);
+        window.addEventListener('load', () => setTimeout(dismissBoot, 280), { once: true });
+        setTimeout(dismissBoot, 750);
       }
 
-      // 2. Mobile navigation drawer
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      // 2. Mobile drawer
+      const mobileToggle = document.getElementById('mobileToggle');
       const mobileDrawer = document.getElementById('mobileDrawer');
-      if (mobileMenuBtn && mobileDrawer) {
-        mobileMenuBtn.addEventListener('click', () => {
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
           const open = mobileDrawer.classList.toggle('is-open');
-          mobileMenuBtn.setAttribute('aria-expanded', String(open));
+          mobileToggle.setAttribute('aria-expanded', String(open));
         });
-        mobileDrawer.querySelectorAll('a').forEach((link) => {
-          link.addEventListener('click', () => {
+        mobileDrawer.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
             mobileDrawer.classList.remove('is-open');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileToggle.setAttribute('aria-expanded', 'false');
           });
         });
       }
 
-      // 3. Quick 5-character group invite code launcher
-      const inviteForm = document.getElementById('inviteForm');
-      const inviteInput = document.getElementById('inviteCodeInput');
-      const inviteError = document.getElementById('inviteError');
-      if (inviteForm && inviteInput) {
-        inviteForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const code = inviteInput.value.trim();
-          if (/^[A-Za-z0-9]{5}$/.test(code)) {
-            inviteError.style.display = 'none';
-            window.location.href = '/join/' + encodeURIComponent(code);
+      // 3. Interactive TS-CLI Terminal
+      const termOutput = document.getElementById('termOutput');
+      const termForm = document.getElementById('termForm');
+      const termInput = document.getElementById('termInput');
+
+      function appendTerm(html) {
+        const div = document.createElement('div');
+        div.className = 'term-line';
+        div.innerHTML = html;
+        termOutput.appendChild(div);
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+
+      function runCommand(raw) {
+        const cmd = raw.trim();
+        if (!cmd) return;
+        appendTerm(`<span class="term-cmd">$ ${escapeHtml(cmd)}</span>`);
+        const lower = cmd.toLowerCase();
+
+        if (lower === 'clear') {
+          termOutput.innerHTML = '';
+          return;
+        }
+        if (lower === 'help') {
+          appendTerm(`<span class="term-info">[CMDS]</span> features | changelog | split &lt;amt&gt; &lt;people&gt; | join &lt;5-char-code&gt; | clear`);
+        } else if (lower === 'features') {
+          appendTerm(`<span class="term-info">[MODS]</span> Notification Center, @username lookup, Trip &amp; General Groups, Multi-Payer Splits, QR Invites, 1-Tap UPI Intent.`);
+        } else if (lower === 'changelog') {
+          appendTerm(`<span class="term-info">[v1.1.4]</span> New Notification Center, persistent read status, chat alerts, enhanced @username, security &amp; UI fixes.`);
+        } else if (lower.startsWith('split ')) {
+          const parts = lower.split(/\s+/);
+          const amt = Number(parts[1]);
+          const ppl = Number(parts[2]) || 2;
+          if (amt > 0 && ppl > 0) {
+            appendTerm(`<span class="term-info">[CALC]</span> ₹${amt.toLocaleString('en-IN')} / ${ppl} members = <strong>₹${(amt / ppl).toFixed(2)}</strong> per person.`);
           } else {
-            inviteError.style.display = 'block';
+            appendTerm(`<span class="term-warn">[ERR]</span> Usage: split 3600 4`);
           }
+        } else if (lower.startsWith('join ')) {
+          const code = cmd.split(/\s+/)[1] || '';
+          if (/^[A-Za-z0-9]{5}$/.test(code)) {
+            appendTerm(`<span class="term-info">[LINK]</span> Redirecting to /join/${escapeHtml(code.toUpperCase())}...`);
+            setTimeout(() => { window.location.href = '/join/' + encodeURIComponent(code.toUpperCase()); }, 450);
+          } else {
+            appendTerm(`<span class="term-warn">[ERR]</span> Provide a 5-character alphanumeric group code (e.g., join GOA26).`);
+          }
+        } else {
+          appendTerm(`<span class="term-warn">[404]</span> Unknown command. Type <strong>help</strong>.`);
+        }
+      }
+
+      if (termForm) {
+        termForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          runCommand(termInput.value);
+          termInput.value = '';
         });
       }
 
-      // 4. Interactive Phone Mockup Tabs & Micro-Interactions
-      const phoneTabs = document.querySelectorAll('.phone-tab');
-      const phonePanels = {
-        dashboard: document.getElementById('panel-dashboard'),
-        expense: document.getElementById('panel-expense'),
-        settle: document.getElementById('panel-settle')
-      };
-      const phoneHeaderTitle = document.getElementById('phoneHeaderTitle');
+      document.querySelectorAll('.cmd-chip').forEach((chip) => {
+        chip.addEventListener('click', () => runCommand(chip.getAttribute('data-cmd')));
+      });
 
-      phoneTabs.forEach((tab) => {
+      // 4. Interactive 4-Tab Cyber Phone HUD
+      const hudTabs = document.querySelectorAll('.hud-tab');
+      const hudPanels = {
+        overview: document.getElementById('hud-overview'),
+        split: document.getElementById('hud-split'),
+        upi: document.getElementById('hud-upi'),
+        qr: document.getElementById('hud-qr')
+      };
+      const hudTitle = document.getElementById('hudTitle');
+
+      hudTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          const target = tab.getAttribute('data-tab');
-          const title = tab.getAttribute('data-title');
-          phoneTabs.forEach((t) => {
-            t.classList.remove('is-active');
-            t.setAttribute('aria-selected', 'false');
-          });
+          const target = tab.getAttribute('data-hud');
+          hudTabs.forEach((t) => t.classList.remove('is-active'));
           tab.classList.add('is-active');
-          tab.setAttribute('aria-selected', 'true');
-          Object.keys(phonePanels).forEach((key) => {
-            phonePanels[key].classList.toggle('is-active', key === target);
+          Object.keys(hudPanels).forEach((k) => {
+            hudPanels[k].classList.toggle('is-active', k === target);
           });
-          if (phoneHeaderTitle && title) phoneHeaderTitle.textContent = title;
+          if (hudTitle) hudTitle.textContent = tab.getAttribute('data-title');
         });
       });
 
-      const notifToggleBtn = document.getElementById('notifToggleBtn');
-      const notifPreviewCard = document.getElementById('notifPreviewCard');
-      const notifCount = document.getElementById('notifCount');
-      const notifDot = document.getElementById('notifDot');
-      if (notifToggleBtn && notifPreviewCard) {
-        notifToggleBtn.addEventListener('click', () => {
-          const visible = notifPreviewCard.style.display === 'block';
-          notifPreviewCard.style.display = visible ? 'none' : 'block';
-          if (!visible && notifCount && notifDot) {
-            notifCount.textContent = 'Read';
-            notifDot.style.background = '#94A3B8';
-          }
+      const hudNotifBtn = document.getElementById('hudNotifBtn');
+      const hudNotifDrawer = document.getElementById('hudNotifDrawer');
+      if (hudNotifBtn && hudNotifDrawer) {
+        hudNotifBtn.addEventListener('click', () => {
+          const open = hudNotifDrawer.style.display === 'block';
+          hudNotifDrawer.style.display = open ? 'none' : 'block';
+          if (!open) hudNotifBtn.textContent = 'ALERTS [0]';
         });
       }
 
-      const demoUpiBtn = document.getElementById('demoUpiBtn');
-      if (demoUpiBtn) {
-        demoUpiBtn.addEventListener('click', () => {
-          const settled = demoUpiBtn.classList.toggle('is-settled');
-          demoUpiBtn.textContent = settled ? '✓ Marked Settled (₹900)' : 'Pay via UPI Intent';
+      const hudUpiBtn = document.getElementById('hudUpiBtn');
+      if (hudUpiBtn) {
+        hudUpiBtn.addEventListener('click', () => {
+          const done = hudUpiBtn.dataset.settled === '1';
+          hudUpiBtn.dataset.settled = done ? '0' : '1';
+          hudUpiBtn.textContent = done ? 'EXECUTE UPI INTENT' : '✓ SETTLED VIA UPI (₹1,800)';
         });
       }
 
-      // 5. Interactive Debt Simplification Simulator
+      // 5. Debt Simplifier Workbench
       const members = ['Aarav', 'Priya', 'Kabir'];
       const presets = {
         goa: [
-          { title: 'Self-Drive Car Rental', amount: 4500, payer: 'Aarav' },
-          { title: 'Beach Shack Dinner', amount: 2700, payer: 'Priya' },
+          { title: 'Car Rental', amount: 4500, payer: 'Aarav' },
+          { title: 'Shack Dinner', amount: 2700, payer: 'Priya' },
           { title: 'Fuel & Tolls', amount: 1800, payer: 'Aarav' }
         ],
         flat: [
-          { title: 'Wi-Fi & Electricity', amount: 2400, payer: 'Kabir' },
-          { title: 'Groceries & Milk', amount: 1500, payer: 'Priya' }
+          { title: 'Fiber Wi-Fi + Power', amount: 2400, payer: 'Kabir' },
+          { title: 'Groceries', amount: 1500, payer: 'Priya' }
         ]
       };
-
       let expenses = [...presets.goa];
 
-      const simExpenseList = document.getElementById('simExpenseList');
-      const simSettlementList = document.getElementById('simSettlementList');
-      const simSummaryText = document.getElementById('simSummaryText');
+      const simList = document.getElementById('simList');
+      const simSummary = document.getElementById('simSummary');
+      const simSettlements = document.getElementById('simSettlements');
       const simForm = document.getElementById('simForm');
-      const simTitle = document.getElementById('simTitle');
-      const simAmount = document.getElementById('simAmount');
-      const simPayer = document.getElementById('simPayer');
 
-      function renderSimulator() {
-        const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+      function renderSim() {
+        const total = expenses.reduce((s, e) => s + e.amount, 0);
         const share = total / members.length;
+        simSummary.textContent = `TOTAL: ₹${total.toLocaleString('en-IN')} // SHARE: ₹${Math.round(share).toLocaleString('en-IN')}/PAX`;
 
-        simSummaryText.textContent = `Total spend: ₹${total.toLocaleString('en-IN')} • Per person: ₹${Math.round(share).toLocaleString('en-IN')}`;
-
-        simExpenseList.innerHTML = '';
+        simList.innerHTML = '';
         expenses.forEach((item, idx) => {
           const row = document.createElement('div');
-          row.className = 'sim-item';
+          row.className = 'hud-row';
           row.innerHTML = `
-            <div>
-              <strong>${escapeHtml(item.title)}</strong>
-              <span style="color:var(--text-muted); margin-left:6px;">(${escapeHtml(item.payer)})</span>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span class="mono" style="color:var(--emerald);">₹${item.amount.toLocaleString('en-IN')}</span>
-              <button type="button" class="sim-remove" aria-label="Remove expense" data-idx="${idx}">&times;</button>
-            </div>
+            <span><strong>${escapeHtml(item.title)}</strong> <span style="color:var(--text-dim);">(${escapeHtml(item.payer)})</span></span>
+            <span><span class="mono" style="color:var(--neon);">₹${item.amount.toLocaleString('en-IN')}</span> <button type="button" data-del="${idx}" style="background:none;border:none;color:var(--danger);cursor:pointer;margin-left:6px;">&times;</button></span>
           `;
-          simExpenseList.appendChild(row);
+          simList.appendChild(row);
         });
 
-        simExpenseList.querySelectorAll('.sim-remove').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            expenses.splice(Number(btn.getAttribute('data-idx')), 1);
-            renderSimulator();
+        simList.querySelectorAll('[data-del]').forEach((b) => {
+          b.addEventListener('click', () => {
+            expenses.splice(Number(b.getAttribute('data-del')), 1);
+            renderSim();
           });
         });
 
-        // Compute net balances and simplify debts greedily
-        const balances = {};
-        members.forEach((m) => (balances[m] = -share));
-        expenses.forEach((e) => {
-          balances[e.payer] = (balances[e.payer] || 0) + e.amount;
+        const bal = {};
+        members.forEach((m) => (bal[m] = -share));
+        expenses.forEach((e) => (bal[e.payer] = (bal[e.payer] || 0) + e.amount));
+
+        const debtors = [], creditors = [];
+        Object.keys(bal).forEach((m) => {
+          const v = Math.round(bal[m]);
+          if (v < -1) debtors.push({ name: m, amt: -v });
+          else if (v > 1) creditors.push({ name: m, amt: v });
         });
 
-        const debtors = [];
-        const creditors = [];
-        Object.keys(balances).forEach((m) => {
-          const val = Math.round(balances[m]);
-          if (val < -1) debtors.push({ name: m, amount: -val });
-          else if (val > 1) creditors.push({ name: m, amount: val });
-        });
-
-        const settlements = [];
+        const tx = [];
         let i = 0, j = 0;
         while (i < debtors.length && j < creditors.length) {
-          const pay = Math.min(debtors[i].amount, creditors[j].amount);
-          settlements.push({ from: debtors[i].name, to: creditors[j].name, amount: pay });
-          debtors[i].amount -= pay;
-          creditors[j].amount -= pay;
-          if (debtors[i].amount <= 1) i++;
-          if (creditors[j].amount <= 1) j++;
+          const p = Math.min(debtors[i].amt, creditors[j].amt);
+          tx.push({ from: debtors[i].name, to: creditors[j].name, amt: p });
+          debtors[i].amt -= p;
+          creditors[j].amt -= p;
+          if (debtors[i].amt <= 1) i++;
+          if (creditors[j].amt <= 1) j++;
         }
 
-        simSettlementList.innerHTML = '';
-        if (settlements.length === 0) {
-          simSettlementList.innerHTML = '<div class="settlement-row"><span>All settled up!</span><span class="settlement-amount">₹0</span></div>';
-        } else {
-          settlements.forEach((s) => {
-            const row = document.createElement('div');
-            row.className = 'settlement-row';
-            row.innerHTML = `
-              <span>${escapeHtml(s.from)} &rarr; ${escapeHtml(s.to)}</span>
-              <span class="settlement-amount mono">₹${s.amount.toLocaleString('en-IN')}</span>
-            `;
-            simSettlementList.appendChild(row);
-          });
-        }
+        simSettlements.innerHTML = tx.length
+          ? tx.map((t) => `<div class="hud-row"><span>${escapeHtml(t.from)} &rarr; ${escapeHtml(t.to)}</span><span class="mono" style="color:var(--cyan);">₹${t.amt.toLocaleString('en-IN')}</span></div>`).join('')
+          : '<div class="hud-row"><span>ALL BALANCES SETTLED</span><span class="mono" style="color:var(--neon);">₹0</span></div>';
       }
 
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-
-      document.querySelectorAll('.preset-btn').forEach((btn) => {
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('is-active'));
+          document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('is-active'));
           btn.classList.add('is-active');
-          const key = btn.getAttribute('data-preset');
-          expenses = [...(presets[key] || [])];
-          renderSimulator();
+          expenses = [...(presets[btn.getAttribute('data-preset')] || [])];
+          renderSim();
         });
       });
 
       if (simForm) {
         simForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const title = simTitle.value.trim();
-          const amount = Number(simAmount.value);
-          const payer = simPayer.value;
-          if (title && amount > 0) {
-            expenses.unshift({ title, amount, payer });
-            simTitle.value = '';
-            simAmount.value = '';
-            renderSimulator();
+          const t = document.getElementById('simTitle').value.trim();
+          const a = Number(document.getElementById('simAmount').value);
+          const p = document.getElementById('simPayer').value;
+          if (t && a > 0) {
+            expenses.unshift({ title: t, amount: a, payer: p });
+            document.getElementById('simTitle').value = '';
+            document.getElementById('simAmount').value = '';
+            renderSim();
+          }
+        });
+      }
+      renderSim();
+
+      // 6. Live SVG QR Matrix Preview + Invite Forge
+      const forgeInput = document.getElementById('forgeInput');
+      const forgeForm = document.getElementById('forgeForm');
+      const qrBox = document.getElementById('qrMatrixContainer');
+      const forgeUrl = document.getElementById('forgeUrlPreview');
+      const forgeIntent = document.getElementById('forgeIntentCode');
+
+      function renderMatrixQr(seedStr) {
+        const size = 11;
+        let hash = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) {
+          hash ^= seedStr.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        let rects = '';
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const isCorner = (x < 3 && y < 3) || (x >= size - 3 && y < 3) || (x < 3 && y >= size - 3);
+            const bit = ((hash >>> ((x * 7 + y * 13) % 24)) & 1) === 1;
+            if (isCorner || bit) {
+              rects += `<rect x="${x * 10}" y="${y * 10}" width="9" height="9" fill="#04070D" />`;
+            }
+          }
+        }
+        qrBox.innerHTML = `<svg width="110" height="110" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+      }
+
+      if (forgeInput) {
+        const updateForge = () => {
+          const clean = (forgeInput.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase() || 'GOA26').slice(0, 5);
+          forgeUrl.textContent = `https://travelsplit.in/join/${clean}`;
+          forgeIntent.textContent = clean;
+          renderMatrixQr(clean);
+        };
+        forgeInput.addEventListener('input', updateForge);
+        updateForge();
+
+        forgeForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const code = forgeInput.value.trim().toUpperCase();
+          if (/^[A-Za-z0-9]{5}$/.test(code)) {
+            window.location.href = '/join/' + encodeURIComponent(code);
           }
         });
       }
 
-      renderSimulator();
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
 
-      // 6. Hydrate version & release notes dynamically from version.json
+      // 7. Dynamic version.json sync
       fetch('version.json', { cache: 'no-cache' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data || !data.versionName) return;
-          const ver = data.versionName;
-          const apk = data.apkUrl;
-
-          const topBadge = document.getElementById('topVersionBadge');
-          const heroText = document.getElementById('heroDownloadText');
-          const phoneVer = document.getElementById('phoneVersionLabel');
-          const latestTitle = document.getElementById('latestReleaseTitle');
-
-          if (topBadge) topBadge.textContent = `v${ver} Live`;
-          if (heroText) heroText.textContent = `Download APK (v${ver})`;
-          if (phoneVer) phoneVer.textContent = `v${ver}`;
-          if (latestTitle) latestTitle.textContent = `TravelSplit v${ver} — Latest Release`;
-
-          if (apk) {
-            ['navDownloadBtn', 'drawerDownloadBtn', 'heroDownloadBtn'].forEach((id) => {
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!d || !d.versionName) return;
+          const v = d.versionName;
+          ['bootVersion', 'topVerTag', 'hudPhoneVer'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = `v${v}`;
+          });
+          const navBtn = document.getElementById('navApkBtn');
+          const heroTxt = document.getElementById('heroApkText');
+          const logTitle = document.getElementById('logLatestTitle');
+          if (navBtn) navBtn.textContent = `GET APK v${v}`;
+          if (heroTxt) heroTxt.textContent = `DOWNLOAD APK (v${v})`;
+          if (logTitle) logTitle.textContent = `RELEASE v${v}`;
+          if (d.apkUrl) {
+            ['navApkBtn', 'drawerApkBtn', 'heroApkBtn'].forEach((id) => {
               const el = document.getElementById(id);
-              if (el) el.href = apk;
+              if (el) el.href = d.apkUrl;
             });
           }
         })
-        .catch(() => {
-          // Graceful fallback to static HTML values
+        .catch(() => {});
+
+      // 8. Scroll-reveal animations
+      const revealEls = document.querySelectorAll('.module-card, .tool-panel, .log-box, .support-bar');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        revealEls.forEach((el, idx) => {
+          el.classList.add('reveal');
+          el.style.transitionDelay = `${(idx % 3) * 60}ms`;
         });
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach((el) => obs.observe(el));
+      }
+
+      // 9. Lightweight animated cyber-route node canvas
+      const canvas = document.getElementById('cyberNetCanvas');
+      if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, nodes = [], rafId = null;
+
+        function initNet() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          const count = w < 680 ? 18 : 34;
+          nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35
+          }));
+        }
+
+        function drawNet() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 0 || a.x > w) a.vx *= -1;
+            if (a.y < 0 || a.y > h) a.vy *= -1;
+
+            ctx.fillStyle = 'rgba(0, 255, 156, 0.55)';
+            ctx.fillRect(a.x - 1.5, a.y - 1.5, 3, 3);
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dist = dx * dx + dy * dy;
+              if (dist < 19000) {
+                const alpha = 1 - dist / 19000;
+                ctx.strokeStyle = `rgba(0, 229, 255, ${(alpha * 0.22).toFixed(3)})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+          rafId = requestAnimationFrame(drawNet);
+        }
+
+        initNet();
+        drawNet();
+        window.addEventListener('resize', initNet, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          } else if (!document.hidden && !rafId) {
+            drawNet();
+          }
+        });
+      }
     })();
   </script>
 </body>
